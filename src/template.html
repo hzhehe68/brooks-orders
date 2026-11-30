@@ -171,6 +171,7 @@ textarea{min-height:64px;resize:vertical}
 <script type="application/json" id="stock">__DATA__</script>
 <script>
 const CFG={venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',cutoff:'Friday, Dec 11, 11:59pm',
+  sheetUrl:'https://docs.google.com/spreadsheets/d/1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4/',
   statusUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRw0Rlccs4uEfCeLlyHH_isT1xDFcgyyJWceqZxHTrGM0MMAPBFqtxtmVmh1kgGGYEY5M_gJANXupmQ/pub?gid=766721833&single=true&output=csv',formAction:'https://docs.google.com/forms/d/e/1FAIpQLSeixTRxgnuzKrFfeDRTXWYjE7qyfNQunUzioPhkWcdx_KYeSQ/formResponse',formFields:{name:'entry.1345386012',order:'entry.360693563',total:'entry.1986709014'}}; /* formAction is filled in when the Google Form is wired up on a normal host */
 const D=JSON.parse(document.getElementById('stock').textContent);
 const $=id=>document.getElementById(id);
@@ -288,6 +289,7 @@ function submitOrder(){
     <pre id="sumtxt">${esc(s.text)}</pre>
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
+    <p class="note">Check that it went through: your order shows up in the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status tab here within 1-2 minutes. If it is not there after 5 minutes, text Henry.</p>
     <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p></section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
