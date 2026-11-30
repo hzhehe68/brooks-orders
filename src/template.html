@@ -109,7 +109,7 @@ textarea{min-height:64px;resize:vertical}
     <span>Stock checked <b id="asof"></b></span>
     <span>Next order <b id="nextorder"></b></span>
     <span>Order by <b id="cutoff"></b></span>
-    <span>Shipping <b>about 3 business days</b> after Henry orders</span>
+    <span>Expected arrival <b id="arrival"></b></span>
     <span><a href="#statuscard" style="color:#002D72;font-weight:600">Check my order status</a></span>
   </div>
   </header>
@@ -182,7 +182,7 @@ textarea{min-height:64px;resize:vertical}
 
 <script type="application/json" id="stock">__DATA__</script>
 <script>
-const CFG={venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',cutoff:'Friday, Dec 11, 11:59pm',
+const CFG={venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',arrival:'Wednesday, Dec 16',cutoff:'Friday, Dec 11, 11:59pm',
   sheetUrl:'https://docs.google.com/spreadsheets/d/1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4/',
   statusUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRw0Rlccs4uEfCeLlyHH_isT1xDFcgyyJWceqZxHTrGM0MMAPBFqtxtmVmh1kgGGYEY5M_gJANXupmQ/pub?gid=766721833&single=true&output=csv',formAction:'https://docs.google.com/forms/d/e/1FAIpQLSeixTRxgnuzKrFfeDRTXWYjE7qyfNQunUzioPhkWcdx_KYeSQ/formResponse',formFields:{name:'entry.1345386012',order:'entry.360693563',total:'entry.1986709014'}}; /* formAction is filled in when the Google Form is wired up on a normal host */
 const D=JSON.parse(document.getElementById('stock').textContent);
@@ -223,7 +223,7 @@ const shoeNames=[...new Set(D.tables.map(t=>t.shoe))];
 const tbl=()=>D.tables.find(t=>t.shoe===S.shoe&&t.gender===S.gender);
 const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
 
-$('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff;
+$('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff; $('arrival').textContent=CFG.arrival;
 
 function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class="msrp">Retail <s>${money(rrp)}</s> &middot; you save ${money(s)} (${Math.round(s/rrp*100)}% off retail)</span>`}
 function renderDeals(){
@@ -304,7 +304,7 @@ function submitOrder(){
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
     <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status list on this page. Your order shows up in both within about a minute.</p>
-    <p class="note"><b>When to expect your shoes:</b> Brooks delivers about 3 business days after Henry places the order on ${esc(CFG.nextOrder)}, so plan on roughly the middle to end of the following week. Home orders ship to your address; AC orders are picked up at the AC.</p>
+    <p class="note"><b>When to expect your shoes:</b> Brooks delivers about 3 business days after Henry places the order on ${esc(CFG.nextOrder)}, so expect them around <b>${esc(CFG.arrival)}</b>. Home orders ship to your address; AC orders are picked up at the AC.</p>
     <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p></section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
