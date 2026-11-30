@@ -125,6 +125,10 @@ textarea{min-height:64px;resize:vertical}
   body{padding-bottom:84px}
 }
 @media (max-width:600px){.steps{grid-template-columns:1fr 1fr}.step.key{grid-column:1/-1}}
+.pricebox{flex-wrap:nowrap;align-items:center;gap:14px}
+.pimg{flex:none;width:112px;height:112px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.pinfo{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+@media (max-width:600px){.pimg{width:92px;height:92px}}
 </style>
 
 <div class="wrap">
@@ -256,6 +260,8 @@ function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class
 const CW={black:'#111',white:'#fff',brightwhite:'#fff',blanc:'#fff','star white':'#fafafa',grey:'#8a8f98',gray:'#8a8f98','gray mist':'#c4c8ce',stormgrey:'#6b7078','primer grey':'#9a9ea6',primer:'#9a9ea6',mist:'#d5d9de','harbor mist':'#b9c4cf',charcoalart:'#444',ebony:'#2a2a2a',coconut:'#efe6d6',coconutmilk:'#efe6d6',navy:'#16285a',navyblazer:'#1a2a55','navy blazer':'#1a2a55',blue:'#2f6fd0',cornflower:'#6f8fe0',bluewash:'#8db4e2',bluenights:'#1f3a7a',technoblue:'#2a6fe0',nightlife:'#e4f24a',orange:'#f08a24',orangepop:'#ff7a1a',tigerlily:'#f06a3c',peach:'#f6b08a','peach echo':'#f4b29c','cyber peach':'#ffa48a',pink:'#f08fb5','cyber pink':'#ff5fa2',fuchsia:'#d6247f',rose:'#e8a1a8','rose gold':'#d9a58f',cameorose:'#e6b3b3',cameo:'#e9c8c0',cameobrown:'#a47c6b',coral:'#ff7a68',fierycoral:'#ff5a46',purple:'#7b4fb5',grape:'#6a3f86','mulled grape':'#5a2a55',spellbound:'#6a5ac8',violetice:'#c5b3e8',hyperiris:'#7e6fe0',raisin:'#4a2a3a',red:'#d11f2b','red earth':'#a4472f',yellow:'#f6d12a','cyber yellow':'#f2e82c',lemonade:'#f7e98a',green:'#2f9a5a','green gecko':'#7ed321',spruce:'#2e5a46',eucalyptus:'#7fa98f',patinagreen:'#6aa890','spring bud':'#b9d96a',yucca:'#9aa45a',oyster:'#cfc6b8','oyster mushroom':'#c4b9a8',tofu:'#f0e8d6',sand:'#d8c7a6','bleached sand':'#e6dcc3',biscuit:'#d9b98a',tan:'#c9a97a',gum:'#c99a62',coffee:'#5a3d2b',morel:'#8a6a4a','bombay brown':'#7a4a2c',rutabaga:'#d9c18a',chateau:'#8f8f9a',chrome:'#c9ced6',silver:'#c0c4cc',metallic:'#b8bcc6',pearl:'#ece8e4','blackened pearl':'#2f2c30',clear:'#e9eef2',phantom:'#4a4a52',folkstone:'#8c8a85',foggydew:'#c9d1d4',weathervane:'#8a8f98',turbulence:'#7a8794',marlin:'#4a7fa8',nantucket:'#9ec7e4','open air':'#cfe6f2',skyway:'#9ad0ea',rain:'#b7c9d6','rain washed':'#b7c9d6',rainwashed:'#b7c9d6',luminary:'#f3f0d8','baltic sea':'#2c6a8a',starfish:'#e8a27a',moonlight:'#d8dcec',morganite:'#e7b9b0','arctic wolf':'#c8ccd0'};
 function swatch(name){const parts=String(name).split('/').map(s=>s.trim().toLowerCase()).filter(Boolean).slice(0,3);
   return `<span class="sw" aria-hidden="true">${parts.map(p=>`<i style="background:${CW[p]||CW[p.replace(/\s/g,'')]||'#d9dee7'}"></i>`).join('')}</span>`}
+const IMG={"Launch 12": "launch-12", "Glycerin Max 2": "glycerin-max-2", "Adrenaline GTS 25": "adrenaline-gts-25", "Adrenaline GTS 26": "adrenaline-gts-26", "Hyperion Max 3": "hyperion-max-3", "Hyperion Max 4": "hyperion-max-4", "Glycerin Max 3": "glycerin-max-3", "Glycerin 23": "glycerin-23", "Ghost 18": "ghost-18", "Glycerin GTS 23": "glycerin-gts-23", "Ghost Amp": "ghost-amp", "Hyperion 3": "hyperion-3", "Ghost Trail": "ghost-trail", "Hyperion Elite 6": "hyperion-elite-6", "Hyperion Elite 5": "hyperion-elite-5", "Hyperion Elite MD": "hyperion-elite-md", "Revel 9": "revel-9", "Glycerin Flex": "glycerin-flex", "Cascadia 19": "cascadia-19", "Cascadia 20": "cascadia-20", "Ghost Max 4": "ghost-max-4"};
+const pic=n=>IMG[n]?`<img class="pimg" src="img/${IMG[n]}.jpg" alt="${esc(n)}" loading="lazy" width="112" height="112">`:'';
 function renderDeals(){
   const seen=new Set(),L=[];
   D.tables.forEach(t=>{ if(t.disc>0&&!seen.has(t.shoe)){seen.add(t.shoe);L.push({n:t.shoe,net:netp(t.wsp,t.disc),w:t.wsp,d:t.disc})}});
@@ -271,7 +277,7 @@ function renderPicker(){
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
     return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}</small></button>`}).join('');
   $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
-  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=`<span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span><span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}`;}
+  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=pic(S.shoe)+`<div class="pinfo"><span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span><span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}</div>`;}
   const sa=sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');
@@ -375,12 +381,25 @@ async function loadStatus(){
     const rows=parseCSV(await r.text()).slice(1).filter(r=>(r[1]||'').trim());STATUS=rows.reverse()}catch(e){STATUS=false}
   renderStatus()}
 $('sq').oninput=renderStatus;renderStatus();loadStatus();
+(function(){const el=$('deals');let pause=0;
+  const stop=()=>{pause=Date.now()+10000};
+  ['pointerdown','touchstart','wheel','mouseenter','focusin'].forEach(ev=>el.addEventListener(ev,stop,{passive:true}));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  setInterval(()=>{
+    if(Date.now()<pause||document.hidden||el.scrollWidth<=el.clientWidth+4)return;
+    const atEnd=el.scrollLeft+el.clientWidth>=el.scrollWidth-4;
+    if(atEnd){el.scrollTo({left:0,behavior:'smooth'});return}
+    const next=[...el.children].find(c=>c.offsetLeft-el.offsetLeft>el.scrollLeft+8);
+    if(next)el.scrollTo({left:next.offsetLeft-el.offsetLeft,behavior:'smooth'});
+  },3500);
+})();
+
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
-  $('o-price').innerHTML=p?`<span class="pname">${esc(p.shoe)}</span><span class="bigprice">${money(p.net)}</span>${p.disc?` <s class="was">${money(p.wsp)}</s> <span class="deal">${p.disc}% off</span>`:''}${msrpLine(p.net,p.rrp)}`:'<span class="was">Henry will confirm the price for this one.</span>';}
+  $('o-price').innerHTML=p?pic(p.shoe)+`<div class="pinfo"><span class="pname">${esc(p.shoe)}</span><span class="bigprice">${money(p.net)}</span>${p.disc?` <s class="was">${money(p.wsp)}</s> <span class="deal">${p.disc}% off</span>`:''}${msrpLine(p.net,p.rrp)}</div>`:'<span class="was">Henry will confirm the price for this one.</span>';}
 $('o-shoe').onchange=oprice;$('o-gender').onchange=oprice;oprice();
 $('o-add').onclick=()=>{const v=$('o-shoe').value,p=D.prices.find(x=>x.shoe===v);const nm=v==='__other'?($('o-custom-name').value.trim()||'Other shoe'):v;
   const cl=x=>x.replace(/\|/g,'/').replace(/\s+/g,' ').trim();
