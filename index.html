@@ -217,9 +217,13 @@ function renderBasket(){
 }
 function summary(){
   const b=S.basket,pairs=b.length,shoes=b.reduce((s,i)=>s+(i.price||0),0),sh=ship(pairs,S.ship),unk=b.some(i=>i.price==null);
-  const lines=b.map(it=>it.kind==='stock'?`- ${it.shoe} (${it.gender}) size ${it.size} ${it.width}: ${it.picks.map((p,k)=>`${k+1}) ${p.code} ${p.name}`).join(', ')}${it.any?' [any color ok]':''} ${money(it.price)}`
-    :`- ${it.shoe} (${it.gender}) size ${it.size} ${it.width}: ${it.colors||'no color given'} ${it.price==null?'(price TBD)':'~'+money(it.price)} [NOT STOCK CHECKED]`);
-  return {text:`Brooks order for ${$('name').value.trim()}\n${lines.join('\n')}\nShip to: ${S.ship==='ac'?'AC':$('addr').value.trim()}\nSubstitute if sold out: ${$('sub').checked?'yes':'no'}${$('notes').value.trim()?'\nNotes: '+$('notes').value.trim():''}\nShoes ${money(shoes)} + shipping ${money(sh)} = ${money(shoes+sh)}${unk?' (plus price of TBD shoes)':''}`,total:shoes+sh,unk};
+  const g=x=>x==='Men'?'M':'W';
+  const lines=b.map(it=>it.kind==='stock'
+    ?`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size} | ${it.width} | ${it.picks.map(p=>p.code+' '+p.name).join(' ; ')}${it.any?' ; ANY COLOR':''} | ${money(it.price)} | stock checked`
+    :`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size||'?'} | ${it.width} | ${it.colors||'no color given'} | ${it.price==null?'TBD':'~'+money(it.price)} | NOT stock checked`);
+  const addr=S.ship==='ac'?'AC':$('addr').value.trim().replace(/\s*\n\s*/g,', ').replace(/\|/g,'/');
+  const notes=$('notes').value.trim().replace(/\s*\n\s*/g,' ').replace(/\|/g,'/');
+  return {text:`Brooks order for ${$('name').value.trim()}\n${lines.join('\n')}\nSHIP | ${addr}\nSUB | ${$('sub').checked?'yes':'no'}${notes?'\nNOTES | '+notes:''}\nSHIPCOST | ${money(sh)}\nTOTAL | ${money(shoes+sh)}${unk?' (plus price of TBD shoes)':''}`,total:shoes+sh,unk};
 }
 function submitOrder(){
   const s=summary();
@@ -264,7 +268,8 @@ function oprice(){const v=$('o-shoe').value;$('o-custom').hidden=v!=='__other';c
   $('o-price').textContent=p?`Estimated ${money(p.net)}${p.disc?` (${p.disc}% off ${money(p.wsp)})`:''}. Henry confirms the price when he orders.`:'Price is confirmed by Henry when he orders.';}
 $('o-shoe').onchange=oprice;oprice();
 $('o-add').onclick=()=>{const v=$('o-shoe').value,p=D.prices.find(x=>x.shoe===v);const nm=v==='__other'?($('o-custom-name').value.trim()||'Other shoe'):v;
-  addItem({kind:'other',shoe:nm,gender:$('o-gender').value,size:$('o-size').value.trim(),width:$('o-width').value,colors:$('o-colors').value.trim(),price:p?p.net:null});
+  const cl=x=>x.replace(/\|/g,'/').replace(/\s+/g,' ').trim();
+  addItem({kind:'other',shoe:cl(nm),gender:$('o-gender').value,size:cl($('o-size').value),width:$('o-width').value,colors:cl($('o-colors').value),price:p?p.net:null});
   $('o-size').value='';$('o-colors').value=''};
 renderDeals();renderPicker();renderBasket();
 </script>
