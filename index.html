@@ -19,7 +19,7 @@
   --bg:#00122e; --panel:#0a2250; --fg:#eaf1fb; --muted:#a9bddb; --line:#1e3a73;
   --accent:#68ACE5; --accent-fg:#00122e; --sale:#86C8BC; --sale-bg:#0b3a3a;
   --low:#F1C400; --low-bg:#3b3200; --sel:#12346e; --spirit:#68ACE5; --hero:#001a44; --hero-fg:#ffffff; color-scheme:dark}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45;
   padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1080px;margin:0 auto}
@@ -178,7 +178,7 @@ textarea{min-height:64px;resize:vertical}
   <section class="card" id="statuscard" style="margin-top:20px" aria-label="Order status">
     <h2>Order status</h2>
     <p class="note" style="margin-top:6px">Updated by Henry after each Saturday order. Submitted means Henry has your order. Ordered means it is placed with Brooks. Shipped means it is on its way. Received means you have your shoes. Names show first name and last initial.</p>
-    <p class="note"><b>Don't see your order yet?</b> That does not mean it failed. This list only syncs when Henry updates it manually, so a new order may not show up right after you submit. If you saw the order summary, it was sent.</p>
+    <p class="note"><b>Don't see your order yet?</b> The list refreshes about 30 seconds after you submit, so give it a minute and reload. Statuses (Ordered, Shipped, Received) change only when Henry updates them. If you saw the order summary, your order was sent.</p>
     <label for="sq">Find your order</label><input type="text" id="sq" placeholder="Type your name or a shoe">
     <div id="statuslist" aria-live="polite"></div>
   </section>
@@ -306,7 +306,7 @@ function submitOrder(){
     <pre id="sumtxt">${esc(s.text)}</pre>
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
-    <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) to see it. The Order status list on this page only updates when Henry syncs it, so do not worry if it is not there yet.</p>
+    <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status list on this page. Your order shows up in both within about a minute.</p>
     <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p></section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
