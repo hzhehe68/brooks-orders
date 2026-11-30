@@ -109,6 +109,7 @@ textarea{min-height:64px;resize:vertical}
     <span>Stock checked <b id="asof"></b></span>
     <span>Next order <b id="nextorder"></b></span>
     <span>Order by <b id="cutoff"></b></span>
+    <span>Shipping <b>about 3 business days</b> after Henry orders</span>
     <span><a href="#statuscard" style="color:#002D72;font-weight:600">Check my order status</a></span>
   </div>
   </header>
@@ -303,6 +304,7 @@ function submitOrder(){
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
     <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status list on this page. Your order shows up in both within about a minute.</p>
+    <p class="note"><b>When to expect your shoes:</b> Brooks delivers about 3 business days after Henry places the order on ${esc(CFG.nextOrder)}, so plan on roughly the middle to end of the following week. Home orders ship to your address; AC orders are picked up at the AC.</p>
     <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p></section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
