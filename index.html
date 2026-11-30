@@ -216,6 +216,7 @@ function summary(){
 function submitOrder(){
   const s=summary();
   if(CFG.formAction){ try{
+    if(!document.querySelector('iframe[name=hidden_iframe]')){const fr=document.createElement('iframe');fr.name='hidden_iframe';fr.style.display='none';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;document.body.appendChild(fr);}
     const f=document.createElement('form');f.method='POST';f.action=CFG.formAction;f.target='hidden_iframe';
     const add=(k,v)=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=v;f.appendChild(i)};
     add(CFG.formFields.name,$('name').value.trim());add(CFG.formFields.order,s.text);add(CFG.formFields.total,money(s.total));
