@@ -74,6 +74,7 @@ textarea{min-height:64px;resize:vertical}
 .stat.mid{background:var(--sel);color:var(--accent)}
 .stat.ok{background:var(--sale-bg);color:var(--sale)}
 .pricebox{margin:14px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.msrp{flex-basis:100%;font-size:14px;color:var(--sale);font-weight:600;margin-top:2px}.msrp s{color:var(--muted);font-weight:400}
 .bigprice{font:600 34px/1 var(--display);color:var(--accent);letter-spacing:.01em}
 .was{color:var(--muted);font-size:15px}
 .blink{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
@@ -231,6 +232,7 @@ const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
 
 $('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff;
 
+function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class="msrp">Retail <s>${money(rrp)}</s> &middot; you save ${money(s)} (${Math.round(s/rrp*100)}% off retail)</span>`}
 function renderDeals(){
   const seen=new Set(),h=[];
   D.tables.forEach(t=>{ if(t.disc>0&&!seen.has(t.shoe)){seen.add(t.shoe);
@@ -246,7 +248,7 @@ function renderPicker(){
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
     return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}</small></button>`}).join('');
   $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
-  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=`<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}`;}
+  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=`<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}`;}
   const sa=sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');
@@ -353,7 +355,7 @@ function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidde
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
-  $('o-price').innerHTML=p?`<span class="bigprice">${money(p.net)}</span>${p.disc?` <s class="was">${money(p.wsp)}</s> <span class="deal">${p.disc}% off</span>`:''}`:'<span class="was">Henry will confirm the price for this one.</span>';}
+  $('o-price').innerHTML=p?`<span class="bigprice">${money(p.net)}</span>${p.disc?` <s class="was">${money(p.wsp)}</s> <span class="deal">${p.disc}% off</span>`:''}${msrpLine(p.net,p.rrp)}`:'<span class="was">Henry will confirm the price for this one.</span>';}
 $('o-shoe').onchange=oprice;$('o-gender').onchange=oprice;oprice();
 $('o-add').onclick=()=>{const v=$('o-shoe').value,p=D.prices.find(x=>x.shoe===v);const nm=v==='__other'?($('o-custom-name').value.trim()||'Other shoe'):v;
   const cl=x=>x.replace(/\|/g,'/').replace(/\s+/g,' ').trim();
