@@ -105,8 +105,6 @@ textarea{min-height:64px;resize:vertical}
         <div class="seg" id="gender"><button data-g="Men" aria-pressed="true">Men's</button><button data-g="Women" aria-pressed="false">Women's</button></div>
         <div class="lbl">Shoe</div>
         <div class="chips" id="shoes"></div>
-        <div class="lbl" id="salelbl" hidden>Also on sale, no stock check (Henry confirms colors and sizes)</div>
-        <div class="chips" id="salechips"></div>
         <div class="row">
           <div><label for="size">Size</label><select id="size"></select></div>
           <div><label for="width">Width</label><select id="width"></select></div>
@@ -201,9 +199,6 @@ function renderPicker(){
   const un=t.unavail.map(u=>`${u.code} ${u.name} (back ${u.next})`).join(', ');
   $('colornote').textContent=un?`Not available now: ${un}.`:'';
   $('add').disabled=!(i>=0&&S.width&&(S.picks.length||$('anycolor').checked));
-  const sale=D.prices.filter(p=>p.disc>0&&!shoeNames.includes(p.shoe));
-  $('salelbl').hidden=!sale.length;
-  $('salechips').innerHTML=sale.map(p=>`<button class="chip" data-sale="${esc(p.shoe)}">${esc(p.shoe)}<small>${money(p.net)} · ${p.disc}% off${p.shoe==='Hyperion 3'?' · out of stock, wait list':''}</small></button>`).join('');
 }
 function addItem(it){S.basket.push({id:++S.seq,...it});S.picks=[];$('anycolor').checked=false;renderPicker();renderBasket()}
 function ship(n,type){ if(!n)return 0; if(type==='ac')return 4*n; return n===1?8:n<=5?4*n:1.5*n }
@@ -263,7 +258,6 @@ $('items').onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;S.bask
 $('submit').onclick=submitOrder;
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
-$('salechips').onclick=e=>{const c=e.target.closest('[data-sale]');if(!c)return;tab('other');$('o-shoe').value=c.dataset.sale;oprice();$('pane-other').scrollIntoView({behavior:'smooth',block:'start'})};
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
