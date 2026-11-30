@@ -127,6 +127,7 @@ textarea{min-height:64px;resize:vertical}
 @media (max-width:600px){.steps{grid-template-columns:1fr 1fr}.step.key{grid-column:1/-1}}
 .pricebox{flex-wrap:nowrap;align-items:center;gap:14px}
 .pimg{flex:none;width:112px;height:112px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
+.callout{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--sel);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--fg)}.callout button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;cursor:pointer}
 .pdesc{flex-basis:100%;margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--fg)}.pdesc b{display:block;font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .pinfo{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 @media (max-width:600px){.pimg{width:92px;height:92px}}
@@ -153,6 +154,7 @@ textarea{min-height:64px;resize:vertical}
         <button class="tab" role="tab" id="tab-other" aria-selected="false">Any other shoe</button>
       </div>
       <div id="pane-stock">
+        <p class="callout" id="stocknote"></p>
         <div class="lbl" style="margin-top:0">Fit</div>
         <div class="seg" id="gender"><button data-g="Men" aria-pressed="true">Men's</button><button data-g="Women" aria-pressed="false">Women's</button></div>
         <div class="lbl"><span class="stepn">1</span>Shoe</div>
@@ -399,6 +401,8 @@ $('sq').oninput=renderStatus;renderStatus();loadStatus();
 
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
+$('stocknote').innerHTML=`Henry only stock-checks these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Any other shoe</button> and Henry will confirm availability before he orders.`;
+$('gother').onclick=()=>tab('other');
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
