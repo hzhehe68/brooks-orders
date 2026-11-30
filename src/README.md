@@ -1,0 +1,5 @@
+# Brooks team orders: source
+- data.py: stock tables + wholesale PRICES. `python3 data.py` writes stock.json.
+- template.html: page source. Build index.html by replacing `__DATA__` with stock.json contents (escape `<` as `<`).
+- orders.gs: Apps Script on the form response sheet (onFormSubmit) that appends rows to Order Here.
+Deploy: commit index.html to main (GitHub Pages).
