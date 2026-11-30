@@ -132,6 +132,7 @@ textarea{min-height:64px;resize:vertical}
         <div class="seg" id="gender"><button data-g="Men" aria-pressed="true">Men's</button><button data-g="Women" aria-pressed="false">Women's</button></div>
         <div class="lbl">Shoe</div>
         <div class="chips" id="shoes"></div>
+        <div class="pricebox" id="s-price"></div>
         <p class="note" id="brookrow" style="margin-top:8px"></p>
         <div class="row">
           <div><label for="size">Size</label><select id="size"></select></div>
@@ -245,6 +246,7 @@ function renderPicker(){
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
     return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}</small></button>`}).join('');
   $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
+  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=`<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}`;}
   const sa=sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');
