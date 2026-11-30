@@ -66,6 +66,8 @@ textarea{min-height:64px;resize:vertical}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400}
 .check input{width:auto}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.blink{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.bnote{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:11px 16px;font:600 15px var(--body);cursor:pointer;width:100%;margin-top:16px;text-align:center;text-decoration:none;display:block}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
@@ -105,6 +107,7 @@ textarea{min-height:64px;resize:vertical}
         <div class="seg" id="gender"><button data-g="Men" aria-pressed="true">Men's</button><button data-g="Women" aria-pressed="false">Women's</button></div>
         <div class="lbl">Shoe</div>
         <div class="chips" id="shoes"></div>
+        <p class="note" id="brookrow" style="margin-top:8px"></p>
         <div class="row">
           <div><label for="size">Size</label><select id="size"></select></div>
           <div><label for="width">Width</label><select id="width"></select></div>
@@ -126,6 +129,7 @@ textarea{min-height:64px;resize:vertical}
         </div>
         <label for="o-colors">Color choices</label><input type="text" id="o-colors" placeholder="Color names or codes, first choice first">
         <p class="note" id="o-price"></p>
+        <p class="note" id="o-brook" style="margin-top:4px"></p>
         <button class="btn" id="o-add">Add to order</button>
       </div>
     </section>
@@ -160,6 +164,29 @@ const netp=(w,d)=>Math.round(w*(1-d/100)*100)/100;
 const WN={Men:{D:'Standard (D)','2E':'Wide (2E)','4E':'Extra wide (4E)',B:'Narrow (B)'},Women:{'2A':'Narrow (2A)',B:'Standard (B)',D:'Wide (D)','2E':'Extra wide (2E)'}};
 const WORDER=['D','B','2E','4E','2A'];
 const S={tab:'stock',gender:'Men',shoe:'Launch 12',size:null,width:null,picks:[],basket:[],ship:'ac',seq:0};
+const BR='https://www.brooksrunning.com/en_us/';
+const BL={
+ 'Ghost Max 4':{M:'mens/shoes/road-running-shoes/ghost-max-4/110496.html',W:'womens/shoes/road-running-shoes/ghost-max-4/120485.html'},
+ 'Ghost 18':{M:'mens/shoes/road-running-shoes/ghost-18/110493.html',W:'womens/shoes/road-running-shoes/ghost-18/120482.html'},
+ 'Glycerin 23':{M:'mens/shoes/road-running-shoes/glycerin-23/110476.html',W:'womens/shoes/road-running-shoes/glycerin-23/120465.html'},
+ 'Launch 12':{M:'mens/shoes/road-running-shoes/launch-12/110481.html',W:'womens/shoes/road-running-shoes/launch-12/120471.html'},
+ 'Adrenaline GTS 26':{M:'mens/shoes/road-running-shoes/adrenaline-gts-26/110509.html',W:'womens/shoes/road-running-shoes/adrenaline-gts-26/120498.html'},
+ 'Glycerin GTS 23':{M:'mens/shoes/road-running-shoes/glycerin-gts-23/110503.html',W:'womens/shoes/road-running-shoes/glycerin-gts-23/120492.html'},
+ 'Glycerin Max 2':{M:'mens/shoes/road-running-shoes/glycerin-max-2/110479.html',W:'womens/shoes/road-running-shoes/glycerin-max-2/120468.html'},
+ 'Ghost Amp':{M:'mens/shoes/road-running-shoes/ghost-amp/110497.html',W:'womens/shoes/road-running-shoes/ghost-amp/120486.html'},
+ 'Ghost Trail':{M:'featured/ghost/mens/',W:'womens/shoes/road-running-shoes/ghost-trail/120464.html'},
+ 'Hyperion 3':{S:'featured/hyperion/'},
+ 'Hyperion Max 4':{M:'mens/shoes/road-running-shoes/hyperion-max-4/110498.html',W:'womens/shoes/road-running-shoes/hyperion-max-4/120487.html'},
+ 'Hyperion Elite 5':{S:'featured/unisex-running-shoes/hyperion-elite-5/100049.html'},
+ 'Hyperion Elite 6':{S:'featured/unisex-running-shoes/hyperion-elite-6/100054.html'},
+ 'Hyperion Elite MD':{S:'featured/hyperion/'},
+ 'Revel 9':{M:'mens/shoes/road-running-shoes/revel-9/110499.html',W:'womens/shoes/road-running-shoes/revel-9/120489.html'},
+ 'Glycerin Flex':{M:'mens/shoes/road-running-shoes/glycerin-flex/110478.html',W:'womens/shoes/road-running-shoes/glycerin-flex/120467.html'},
+ 'Cascadia 19':{S:'featured/cascadia/'},
+ 'Cascadia 20':{M:'mens/shoes/trail-shoes/cascadia-20/110489.html',S:'featured/cascadia/'}
+};
+function brookLink(shoe,gender){const e=BL[shoe];if(!e)return '';const p=e[gender==='Men'?'M':'W']||e.S||e.M||e.W;
+  return `<a class="blink" href="${BR+p}" target="_blank" rel="noopener noreferrer">See ${esc(shoe)} on brooksrunning.com <span aria-hidden="true">&#8599;</span></a> <span class="bnote">Photos and details. Brooks' public colors and prices differ from team stock.</span>`}
 const shoeNames=[...new Set(D.tables.map(t=>t.shoe))];
 const tbl=()=>D.tables.find(t=>t.shoe===S.shoe&&t.gender===S.gender);
 const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
@@ -180,6 +207,7 @@ function renderPicker(){
   $('shoes').innerHTML=shoeNames.filter(n=>D.tables.some(x=>x.shoe===n&&x.gender===S.gender)).map(n=>{
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
     return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}</small></button>`}).join('');
+  $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
   const sa=sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');
@@ -264,9 +292,9 @@ function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidde
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}</option>`).join('')+'<option value="__other">Something else</option>';
-function oprice(){const v=$('o-shoe').value;$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
+function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
   $('o-price').textContent=p?`Estimated ${money(p.net)}${p.disc?` (${p.disc}% off ${money(p.wsp)})`:''}. Henry confirms the price when he orders.`:'Price is confirmed by Henry when he orders.';}
-$('o-shoe').onchange=oprice;oprice();
+$('o-shoe').onchange=oprice;$('o-gender').onchange=oprice;oprice();
 $('o-add').onclick=()=>{const v=$('o-shoe').value,p=D.prices.find(x=>x.shoe===v);const nm=v==='__other'?($('o-custom-name').value.trim()||'Other shoe'):v;
   const cl=x=>x.replace(/\|/g,'/').replace(/\s+/g,' ').trim();
   addItem({kind:'other',shoe:cl(nm),gender:$('o-gender').value,size:cl($('o-size').value),width:$('o-width').value,colors:cl($('o-colors').value),price:p?p.net:null});
