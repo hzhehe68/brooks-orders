@@ -37,7 +37,7 @@ h2{font-size:18px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 .tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 14px var(--body);padding:8px 10px;cursor:pointer}
 .tab[aria-selected="true"]{color:var(--ink);border-color:var(--accent);border-bottom-width:3px}
 label,.lbl{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
-select,input[type=text],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
+select,input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px}
 textarea{min-height:64px;resize:vertical}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
@@ -60,6 +60,7 @@ textarea{min-height:64px;resize:vertical}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400}
 .check input{width:auto}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.note.bad{color:#b3261e}
 .srow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
 .srow .d{color:var(--muted);font-size:13px}
 .stat{flex:none;font-size:12px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--low-bg);color:var(--low)}
@@ -88,7 +89,7 @@ textarea{min-height:64px;resize:vertical}
   body{font-size:16px;padding-block:12px 36px}
   h1{font-size:26px}.hero{padding:18px 16px 14px}.card{padding:14px}
   .tabs{margin:-4px -14px 14px;padding:0 14px;overflow-x:auto}.tab{padding:10px 12px;white-space:nowrap}
-  select,input[type=text],textarea{font-size:16px;padding:12px}
+  select,input[type=text],input[type=tel],textarea{font-size:16px;padding:12px}
   .seg button{padding:12px 20px}.chip{padding:11px 14px}.color{padding:12px}
   .color{display:grid;grid-template-columns:32px 30px 34px minmax(0,1fr);column-gap:10px;align-items:center}.color .badge{grid-column:4;justify-self:start;margin-top:2px}
   .btn{padding:14px 16px;font-size:17px}.row>*{min-width:100%}
@@ -191,6 +192,8 @@ textarea{min-height:64px;resize:vertical}
       <h2>Your order</h2>
       <div id="items"></div>
       <label for="name">Your name</label><input type="text" id="name" autocomplete="name">
+      <label for="phone">Phone number</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" aria-describedby="phonenote">
+      <p class="note" id="phonenote">Required, so Henry can text you if there is a question about your order. It shows on the team order sheet, like your address.</p>
       <div class="lbl">Ship to</div>
       <div class="seg" id="ship"><button data-s="ac" aria-pressed="true">The AC</button><button data-s="home" aria-pressed="false">Home address</button></div>
       <div id="addrbox" hidden><label for="addr">Address</label><textarea id="addr" autocomplete="street-address"></textarea></div>
@@ -305,6 +308,9 @@ function renderPicker(){
 }
 function addItem(it){S.basket.push({id:++S.seq,...it});S.picks=[];$('anycolor').checked=false;renderPicker();renderBasket()}
 function ship(n,type){ if(!n)return 0; if(type==='ac')return 4*n; return n===1?8:n<=5?4*n:1.5*n }
+const PHONE_NOTE='Required, so Henry can text you if there is a question about your order. It shows on the team order sheet, like your address.';
+function phoneFmt(v){let d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10&&/^[2-9]/.test(d)&&/^[2-9]/.test(d.slice(3))?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:''}
+function phoneCheck(){const v=$('phone').value.trim(),ok=!!phoneFmt(v),bad=!!v&&!ok&&document.activeElement!==$('phone');$('phonenote').textContent=bad?'That doesn\'t look like a US phone number. Use 10 digits, like (315) 555-0123.':PHONE_NOTE;$('phonenote').classList.toggle('bad',bad);$('phone').setAttribute('aria-invalid',bad);return ok}
 function renderBasket(){
   const b=S.basket;
   $('items').innerHTML=b.length?b.map(it=>{
@@ -317,7 +323,8 @@ function renderBasket(){
   $('tot').innerHTML=pairs?`<span>Shoes (${pairs} pair${pairs>1?'s':''})</span><span>${money(shoes)}${unk?' + TBD':''}</span><span>Shipping</span><span>${money(sh)}</span><span class="grand">Venmo Henry</span><span class="grand">${money(shoes+sh)}${unk?'+':''}</span>`:'';
   $('shipnote').textContent=S.ship==='ac'?'AC shipping is estimated at $4 a pair. If 6 or more pairs are ordered to the AC in the same order, the rate drops to $1.50 a pair and Henry reimburses you $2.50 per pair.':'Home shipping: $8 for one pair, $4 a pair for 2 to 5 pairs in the same order.';
   $('cartbar').classList.toggle('on',pairs>0);$('cartsum').innerHTML=pairs?`<b>${pairs} pair${pairs>1?'s':''} &middot; ${money(shoes+sh)}${unk?'+':''}</b>`:'';
-  $('submit').disabled=!(pairs&&$('name').value.trim()&&(S.ship==='ac'||$('addr').value.trim()));
+  const phoneOk=phoneCheck();
+  $('submit').disabled=!(pairs&&$('name').value.trim()&&phoneOk&&(S.ship==='ac'||$('addr').value.trim()));
 }
 function summary(){
   const b=S.basket,pairs=b.length,shoes=b.reduce((s,i)=>s+(i.price||0),0),sh=ship(pairs,S.ship),unk=b.some(i=>i.price==null);
@@ -327,9 +334,10 @@ function summary(){
     :`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size||'?'} | ${it.width} | ${it.colors||'no color given'} | ${it.price==null?'TBD':money(it.price)} | NOT stock checked`);
   const addr=S.ship==='ac'?'AC':$('addr').value.trim().replace(/\s*\n\s*/g,', ').replace(/\|/g,'/');
   const notes=$('notes').value.trim().replace(/\s*\n\s*/g,' ').replace(/\|/g,'/');
-  return {text:`Brooks order for ${$('name').value.trim()}\n${lines.join('\n')}\nSHIP | ${addr}\nSUB | ${$('sub').checked?'yes':'no'}${notes?'\nNOTES | '+notes:''}\nSHIPCOST | ${money(sh)}\nTOTAL | ${money(shoes+sh)}${unk?' (plus price of TBD shoes)':''}`,total:shoes+sh,unk};
+  return {text:`Brooks order for ${$('name').value.trim()}\nPHONE | ${phoneFmt($('phone').value)}\n${lines.join('\n')}\nSHIP | ${addr}\nSUB | ${$('sub').checked?'yes':'no'}${notes?'\nNOTES | '+notes:''}\nSHIPCOST | ${money(sh)}\nTOTAL | ${money(shoes+sh)}${unk?' (plus price of TBD shoes)':''}`,total:shoes+sh,unk};
 }
 function submitOrder(){
+  if(!phoneFmt($('phone').value)){$('phone').focus();return}
   const s=summary();
   if(CFG.formAction){ try{
     if(!document.querySelector('iframe[name=hidden_iframe]')){const fr=document.createElement('iframe');fr.name='hidden_iframe';fr.style.display='none';fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;document.body.appendChild(fr);}
@@ -364,7 +372,8 @@ $('add').onclick=()=>{const t=tbl();const nm=c=>t.colors.find(x=>x.code===c).nam
   addItem({kind:'stock',shoe:S.shoe,gender:S.gender,size:S.size,width:S.width,picks:S.picks.map(c=>({code:c,name:nm(c)})),any:$('anycolor').checked,price:netp(t.wsp,t.disc)})};
 $('ship').onclick=e=>{const s=e.target.dataset.s;if(!s)return;S.ship=s;[...$('ship').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('addrbox').hidden=s!=='home';renderBasket()};
 $('items').onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;S.basket=S.basket.filter(i=>i.id!==Number(r.dataset.rm));renderBasket()};
-['name','addr'].forEach(id=>$(id).oninput=renderBasket);
+['name','addr','phone'].forEach(id=>$(id).oninput=renderBasket);
+$('phone').onblur=()=>{const f=phoneFmt($('phone').value);if(f)$('phone').value=f;renderBasket()};
 $('submit').onclick=submitOrder;$('cartgo').onclick=()=>$('basketcard').scrollIntoView({behavior:'smooth'});
 function parseCSV(t){const rows=[];let r=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
   if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}

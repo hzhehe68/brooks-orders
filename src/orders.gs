@@ -1,6 +1,7 @@
 // Runs on every Brooks Orders form submission. Adds one row per pair to 'Order Here'.
 const TARGET_ID = '1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4';
 const FIRST_ROW = 18;
+const PHONE_COL = 18; // column R 'Phone' on Order Here (Q is Tracking #)
 
 function onFormSubmit(e) {
   const name = String(e.namedValues['Name'][0]).trim();
@@ -13,6 +14,7 @@ function onFormSubmit(e) {
   if (!name || !items.length) return;
 
   const ship = field('SHIP') || 'AC';
+  const phone = field('PHONE');
   const sub = field('SUB') === 'no' ? 'No' : 'Yes';
   const shipCost = parseFloat(field('SHIPCOST').replace(/[^0-9.]/g, '')) || 0;
   const perPair = shipCost / items.length;
@@ -41,6 +43,7 @@ function onFormSubmit(e) {
         '', '', hasPrice ? '$' + p.toFixed(2) : 'TBD', shipTxt,
         hasPrice ? '$' + (p + perPair).toFixed(2) : 'TBD', 'No', '', 'Submitted'
       ]]);
+      if (phone) sheet.getRange(row, PHONE_COL).setValue("'" + phone);
       row++;
     });
   } finally {
