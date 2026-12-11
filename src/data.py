@@ -220,11 +220,14 @@ PRICES=[
 RRP={"Launch 12":120,"Glycerin Max 2":200,"Adrenaline GTS 25":155,"Adrenaline GTS 26":155,"Hyperion Max 3":200,"Hyperion Max 4":200,"Glycerin Max 3":200,"Glycerin 23":175,
 "Ghost 18":150,"Glycerin GTS 23":180,"Ghost Amp":150,"Hyperion 3":140,"Ghost Trail":150,"Hyperion Elite 6":275,"Hyperion Elite 5":275,"Hyperion Elite MD":180,
 "Revel 9":100,"Glycerin Flex":170,"Cascadia 19":150,"Cascadia 20":160,"Ghost Max 4":165}  # RRP USD from the weekly Popular Shoes PDF
+# Shoes shown on the site but marked out of stock and not orderable (stock tab, Any other shoe, sales strip).
+# Remove a name from this set to make it orderable again; its stock table, price, photo and description stay as they are.
+OUT_OF_STOCK={"Hyperion 3"}  # Dec 11, 2026: Henry says Hyperion 3 is out of stock
 def net(w,d): return round(w*(1-d/100)+1e-9,2)
 if __name__=='__main__':
-    for x in T: x['rrp']=RRP.get(x['shoe'])
+    for x in T: x['rrp']=RRP.get(x['shoe']); x['oos']=x['shoe'] in OUT_OF_STOCK
     out={'asof':'Nov 29, 2026','tables':T,
-      'prices':[{'shoe':s,'wsp':w,'disc':d,'net':net(w,d),'rrp':RRP.get(s)} for s,w,d in PRICES]}
+      'prices':[{'shoe':s,'wsp':w,'disc':d,'net':net(w,d),'rrp':RRP.get(s),'oos':s in OUT_OF_STOCK} for s,w,d in PRICES]}
     json.dump(out,open('stock.json','w'),separators=(',',':'))
     import os; print(os.path.getsize('stock.json'),'bytes')
     for t in T: print(t['shoe'],t['gender'],len(t['colors']),'colors',net(t['wsp'],t['disc']))
