@@ -67,6 +67,7 @@ textarea{min-height:64px;resize:vertical}
 .stat.mid{background:var(--sel);color:var(--ink)}
 .stat.ok{background:var(--sale-bg);color:var(--sale)}
 .pricebox{margin:14px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.lm{display:inline-block;background:#fff3cd;color:#7a5200;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;margin-top:4px}
 .msrp{flex-basis:100%;font-size:14px;color:var(--sale);font-weight:600;margin-top:2px}.msrp s{color:var(--muted);font-weight:400}
 .bigprice{font:600 34px/1 var(--display);color:var(--ink);letter-spacing:.01em}
 .was{color:var(--muted);font-size:15px}
@@ -272,10 +273,10 @@ const desc=n=>DESC[n]?`<p class="pdesc"><b>${esc(DESC[n][0])}</b>${esc(DESC[n][1
 const pic=n=>IMG[n]?`<img class="pimg" src="img/${IMG[n]}.jpg" alt="${esc(n)}" loading="lazy" width="112" height="112">`:'';
 function renderDeals(){
   const seen=new Set(),L=[];
-  D.tables.forEach(t=>{ if(t.disc>0&&!seen.has(t.shoe)){seen.add(t.shoe);L.push({n:t.shoe,net:netp(t.wsp,t.disc),w:t.wsp,d:t.disc})}});
+  D.tables.forEach(t=>{ if(t.disc>0&&!seen.has(t.shoe)){seen.add(t.shoe);L.push({n:t.shoe,net:netp(t.wsp,t.disc),w:t.wsp,d:t.disc,lm:t.lm})}});
   D.prices.filter(p=>p.disc>0&&!seen.has(p.shoe)).forEach(p=>L.push({n:p.shoe,net:p.net,w:p.wsp,d:p.disc}));
   L.sort((x,y)=>y.d-x.d||x.net-y.net);
-  $('deals').innerHTML=L.map(x=>`<span class="deal">${esc(x.n)} ${money(x.net)} <s>${money(x.w)}</s> &middot; ${x.d}% off</span>`).join('');
+  $('deals').innerHTML=L.map(x=>`<span class="deal">${x.lm?'Last minute: ':''}${esc(x.n)} ${money(x.net)} <s>${money(x.w)}</s> &middot; ${x.d}% off</span>`).join('');
 }
 function sizesAvail(t){return t.sizes.map((s,i)=>({s,i})).filter(o=>t.colors.some(c=>Object.values(c.w).some(v=>v[o.i]>0)))}
 function widthsAt(t,i){return WORDER.filter(w=>t.colors.some(c=>(c.w[w]||[])[i]>0))}
@@ -283,9 +284,9 @@ function renderPicker(){
   const t=tbl();
   $('shoes').innerHTML=shoeNames.filter(n=>D.tables.some(x=>x.shoe===n&&x.gender===S.gender)).map(n=>{
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
-    return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}</small></button>`}).join('');
+    return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}${x.lm?' · last minute':''}</small></button>`}).join('');
   $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
-  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=pic(S.shoe)+`<div class="pinfo"><span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span><span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}${desc(S.shoe)}</div>`;}
+  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=pic(S.shoe)+`<div class="pinfo"><span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span>${t.lm?`<span class="lm">Last-minute sale &middot; stock checked ${esc(t.lm)}</span>`:''}<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}${desc(S.shoe)}</div>`;}
   const sa=sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');

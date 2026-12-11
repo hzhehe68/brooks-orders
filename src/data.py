@@ -8,7 +8,7 @@ M15=[7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,12.5,13,14,15]
 W16=[5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12,13]
 W15=[5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10,10.5,11,11.5,12]
 T=[]
-def table(shoe,gender,sizes,wsp,disc,rows,unavail=()):
+def table(shoe,gender,sizes,wsp,disc,rows,unavail=(),lm=None):
     cols={}
     order=[]
     for code,name,width,s in rows:
@@ -19,7 +19,7 @@ def table(shoe,gender,sizes,wsp,disc,rows,unavail=()):
         assert len(v)==len(sizes),(shoe,gender,code,width,len(v),len(sizes))
         if any(v): cols[k]['w'][width]=v
     T.append({'shoe':shoe,'gender':gender,'sizes':sizes,'wsp':wsp,'disc':disc,
-      'colors':[cols[k] for k in order],'unavail':[{'code':c,'name':n,'next':d} for c,n,d in unavail]})
+      'lm':lm,'colors':[cols[k] for k in order],'unavail':[{'code':c,'name':n,'next':d} for c,n,d in unavail]})
 # Ghost Max 4 Men
 table('Ghost Max 4','Men',M15,90.75,0,[
 ('227','Arctic Wolf/Navy/Coconut','D','43 47 + + + + + + + + + + + + +'),
@@ -205,6 +205,10 @@ table('Adrenaline GTS 26','Women',W16,85.25,0,[
 ('471','Navy/Cornflower/Pink','D','F F 57 26 + + + + + + + F F F F F'),
 ('667','Cameo/Cameo/Orange','B','2 1 7 24 + + + + + + + 40 75 12 17 F'),
 ],[('263','Coconut/Demitasse/Pink','Jul 15, 2027'),('458','Saltwater/White/BlueRadiance','Jun 1, 2027'),('641','Carinaria/Mahogany/Coconut','Jul 1, 2027')])
+# Hyperion 3 Men: last-minute sale, stock checked Dec 11, 2026 (FastTrack screenshot; sizes beyond 12.0 were off-screen, treated as none)
+table('Hyperion 3','Men',M15,77.00,35,[
+('767','Luminary/Black/Yellow','D','- 12 - 22 - 11 - 4 - - - - - - -'),
+],lm='Dec 11')
 
 # price-only list from Bobby's "Popular shoes" PDF (WSP, discount %)
 PRICES=[
