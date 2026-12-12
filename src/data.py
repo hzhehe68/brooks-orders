@@ -107,7 +107,7 @@ table('Ghost 18','Women',W16,82.50,0,[
 ('857','Peach/Grape/Coconut','B','39 23 58 3 31 32 4 4 6 3 3 - - 44 29 21'),
 ])
 # Glycerin 23 Men
-table('Glycerin 23','Men',M15,96.25,25,[
+table('Glycerin 23','Men',M15,96.25,20,[
 ('177','White/Navy/Orange','D','+ + + + + + + + + + + + + + +'),
 ('020','Black/Black/Ebony','D','- - + + 42 + + - + + 48 + - - -'),
 ('020','Black/Black/Ebony','2E','- - 5 10 23 75 + - 44 + + + - - -'),
@@ -127,7 +127,7 @@ table('Glycerin 23','Men',M15,96.25,25,[
 ('420','Blue/Spellbound/Starfish','D','9 - - - - - - - - - - - - - -'),
 ])
 # Glycerin 23 Women
-table('Glycerin 23','Women',W15,96.25,25,[
+table('Glycerin 23','Women',W15,96.25,20,[
 ('822','Coral/Peach/Spellbound','B','1 - - - - - - - - - - - - - -'),
 ('020','Black/Black/Ebony','B','- - - - - - + + + + 56 - - - -'),
 ('020','Black/Black/Ebony','D','- - 13 - 7 - - - 7 - - - - - -'),
@@ -212,7 +212,7 @@ table('Hyperion 3','Men',M15,77.00,35,[
 
 # price-only list from Bobby's "Popular shoes" PDF (WSP, discount %)
 PRICES=[
-("Launch 12",66.00,25),("Ghost Max 4",90.75,0),("Ghost 18",82.50,0),("Glycerin 23",96.25,25),
+("Launch 12",66.00,25),("Ghost Max 4",90.75,0),("Ghost 18",82.50,0),("Glycerin 23",96.25,20),
 ("Adrenaline GTS 26",85.25,0),("Adrenaline GTS 25",85.25,35),("Glycerin GTS 23",99.00,25),("Glycerin Max 2",110.00,35),
 ("Ghost Amp",82.50,0),("Ghost Trail",82.50,25),("Hyperion 3",77.00,35),("Hyperion Max 4",110.00,0),("Hyperion Max 3",110.00,35),("Glycerin Max 3",110.00,0),
 ("Hyperion Elite 5",151.25,35),("Hyperion Elite 6",151.25,0),("Hyperion Elite MD",99.00,35),
