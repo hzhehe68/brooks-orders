@@ -142,6 +142,7 @@ textarea{min-height:64px;resize:vertical}
   <p class="eyebrow">Johns Hopkins Cross Country &amp; Track and Field</p>
   <h1>Brooks Team Shop</h1>
   <p class="sub">Pick your shoes, see your total, pay Henry on Venmo. Orders go in every other Saturday.</p>
+  <div id="pausebar" style="display:none;background:#FFF4D6;border:1px solid #E8C25A;color:#5A4300;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:14px;line-height:1.4"></div>
   <div class="steps">
     <div class="step key"><small>Order by</small><b id="cutoff"></b></div>
     <div class="step"><small>Henry orders</small><b id="nextorder"></b></div>
@@ -222,7 +223,7 @@ textarea{min-height:64px;resize:vertical}
 
 <script type="application/json" id="stock">__DATA__</script>
 <script>
-const CFG={venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',arrival:'Wednesday, Dec 16',cutoff:'Friday, Dec 11, 11:59pm',
+const CFG={paused:true,pausedMsg:'Ordering is paused until Henry updates stock and prices on Monday. You can still check your order status below.',venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',arrival:'Wednesday, Dec 16',cutoff:'Friday, Dec 11, 11:59pm',
   sheetUrl:'https://docs.google.com/spreadsheets/d/1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4/',
   statusUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRw0Rlccs4uEfCeLlyHH_isT1xDFcgyyJWceqZxHTrGM0MMAPBFqtxtmVmh1kgGGYEY5M_gJANXupmQ/pub?gid=766721833&single=true&output=csv',formAction:'https://docs.google.com/forms/d/e/1FAIpQLSeixTRxgnuzKrFfeDRTXWYjE7qyfNQunUzioPhkWcdx_KYeSQ/formResponse',formFields:{name:'entry.1345386012',order:'entry.360693563',total:'entry.1986709014'}}; /* formAction is filled in when the Google Form is wired up on a normal host */
 const D=JSON.parse(document.getElementById('stock').textContent);
@@ -263,6 +264,7 @@ const shoeNames=[...new Set(D.tables.map(t=>t.shoe))];
 const tbl=()=>D.tables.find(t=>t.shoe===S.shoe&&t.gender===S.gender);
 const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
 
+if(CFG.paused){const pb=$('pausebar');pb.textContent=CFG.pausedMsg;pb.style.display='block'}
 $('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff; $('arrival').textContent=CFG.arrival;
 
 function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class="msrp">Retail <s>${money(rrp)}</s> &middot; you save ${money(s)} (${Math.round(s/rrp*100)}% off retail)</span>`}
@@ -331,7 +333,7 @@ function renderBasket(){
   $('shipnote').textContent=S.ship==='ac'?'AC shipping is estimated at $4 a pair. If 6 or more pairs are ordered to the AC in the same order, the rate drops to $1.50 a pair and Henry reimburses you $2.50 per pair.':'Home shipping: $8 for one pair, $4 a pair for 2 to 5 pairs in the same order.';
   $('cartbar').classList.toggle('on',pairs>0);$('cartsum').innerHTML=pairs?`<b>${pairs} pair${pairs>1?'s':''} &middot; ${money(shoes+sh)}${unk?'+':''}</b>`:'';
   const phoneOk=phoneCheck();
-  $('submit').disabled=!(pairs&&$('name').value.trim()&&phoneOk&&(S.ship==='ac'||$('addr').value.trim()));
+  $('submit').disabled=!!CFG.paused||!(pairs&&$('name').value.trim()&&phoneOk&&(S.ship==='ac'||$('addr').value.trim()));
 }
 function summary(){
   const b=S.basket,pairs=b.length,shoes=b.reduce((s,i)=>s+(i.price||0),0),sh=ship(pairs,S.ship),unk=b.some(i=>i.price==null);
@@ -344,6 +346,7 @@ function summary(){
   return {text:`Brooks order for ${$('name').value.trim()}\nPHONE | ${phoneFmt($('phone').value)}\n${lines.join('\n')}\nSHIP | ${addr}\nSUB | ${$('sub').checked?'yes':'no'}${notes?'\nNOTES | '+notes:''}\nSHIPCOST | ${money(sh)}\nTOTAL | ${money(shoes+sh)}${unk?' (plus price of TBD shoes)':''}`,total:shoes+sh,unk};
 }
 function submitOrder(){
+  if(CFG.paused)return;
   if(!phoneFmt($('phone').value)){$('phone').focus();return}
   const s=summary();
   if(CFG.formAction){ try{
