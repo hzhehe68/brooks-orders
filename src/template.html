@@ -109,7 +109,7 @@ textarea{min-height:64px;resize:vertical}
 .step{background:rgba(255,255,255,.7);border-radius:8px;padding:9px 12px}
 .step small{display:block;font:500 11px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#0b2a5b}
 .step b{display:block;font:600 17px/1.2 var(--display);color:#002D72;margin-top:2px}
-.step.key{background:#002D72}.step.key small{color:#cfe5f8}.step.key b{color:#fff}
+.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}.step.key{background:#002D72}.step.key small{color:#cfe5f8}.step.key b{color:#fff}
 .hero .foot2{margin-top:12px;font-size:13px;color:#0b2a5b}.hero .foot2 a{color:#002D72;font-weight:600}
 .dealwrap{margin:16px 0 0}.dealhd{font:500 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
 .deals{flex-wrap:nowrap;overflow-x:auto;margin:0;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
@@ -128,7 +128,7 @@ textarea{min-height:64px;resize:vertical}
   .cartbar.on{display:flex}.cartbar b{font:600 18px var(--display)}.cartbar button{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:10px 16px;font:600 15px var(--body)}
   body{padding-bottom:84px}
 }
-@media (max-width:600px){.steps{grid-template-columns:1fr 1fr}.step.key{grid-column:1/-1}}
+@media (max-width:600px){.steps,.steps.four{grid-template-columns:1fr 1fr}.step.key{grid-column:1/-1}.step.nextstep{grid-column:1/-1}}
 .pricebox{flex-wrap:nowrap;align-items:center;gap:14px}
 .pimg{flex:none;width:112px;height:112px;object-fit:contain;border:1px solid var(--line);border-radius:10px;background:#fff}
 .callout{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:var(--sel);border:1px solid var(--line);font-size:14px;line-height:1.45;color:var(--fg)}.callout button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--link);text-decoration:underline;cursor:pointer}
@@ -147,6 +147,7 @@ textarea{min-height:64px;resize:vertical}
     <div class="step key"><small>Order by</small><b id="cutoff"></b></div>
     <div class="step"><small>Henry orders</small><b id="nextorder"></b></div>
     <div class="step"><small>Expected arrival</small><b id="arrival"></b></div>
+    <div class="step nextstep" id="nextstep" style="display:none"><small>Next order will be</small><b id="nextb"></b></div>
   </div>
   <p class="foot2">Stock checked <b id="asof"></b> &middot; <a href="#statuscard">Check my order status</a></p>
   </header>
@@ -223,7 +224,7 @@ textarea{min-height:64px;resize:vertical}
 
 <script type="application/json" id="stock">__DATA__</script>
 <script>
-const CFG={paused:true,pausedMsg:'Ordering is paused until Henry updates stock and prices on Monday. This round of orders has been placed. You can still check your order status below.',pausedSteps:[['Orders were due','Friday, Dec 11'],['Henry ordered','Saturday, Dec 12'],['Next order will be','Saturday, Dec 26']],venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',arrival:'Wednesday, Dec 16',cutoff:'Friday, Dec 11, 11:59pm',
+const CFG={paused:true,pausedMsg:'Ordering is paused until Henry updates stock and prices on Monday. This round of orders has been placed. You can still check your order status below.',pausedSteps:[['Orders were due','Friday, Dec 11'],['Henry ordered','Saturday, Dec 12'],['Expected arrival','Wednesday, Dec 16'],['Next order will be','Saturday, Dec 26']],venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 12',arrival:'Wednesday, Dec 16',cutoff:'Friday, Dec 11, 11:59pm',
   sheetUrl:'https://docs.google.com/spreadsheets/d/1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4/',
   statusUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRw0Rlccs4uEfCeLlyHH_isT1xDFcgyyJWceqZxHTrGM0MMAPBFqtxtmVmh1kgGGYEY5M_gJANXupmQ/pub?gid=766721833&single=true&output=csv',formAction:'https://docs.google.com/forms/d/e/1FAIpQLSeixTRxgnuzKrFfeDRTXWYjE7qyfNQunUzioPhkWcdx_KYeSQ/formResponse',formFields:{name:'entry.1345386012',order:'entry.360693563',total:'entry.1986709014'}}; /* formAction is filled in when the Google Form is wired up on a normal host */
 const D=JSON.parse(document.getElementById('stock').textContent);
@@ -265,7 +266,7 @@ const tbl=()=>D.tables.find(t=>t.shoe===S.shoe&&t.gender===S.gender);
 const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
 
 $('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff; $('arrival').textContent=CFG.arrival;
-if(CFG.paused){const pb=$('pausebar');pb.textContent=CFG.pausedMsg;pb.style.display='block';[['cutoff'],['nextorder'],['arrival']].forEach((x,i)=>{const b=$(x[0]),ps=CFG.pausedSteps[i];b.textContent=ps[1];b.previousElementSibling.textContent=ps[0]})}
+if(CFG.paused){const pb=$('pausebar');pb.textContent=CFG.pausedMsg;pb.style.display='block';['cutoff','nextorder','arrival','nextb'].forEach((id,i)=>{const b=$(id),ps=CFG.pausedSteps[i];b.textContent=ps[1];b.previousElementSibling.textContent=ps[0]});$('nextstep').style.display='';document.querySelector('.steps').classList.add('four')}
 
 function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class="msrp">Retail <s>${money(rrp)}</s> &middot; you save ${money(s)} (${Math.round(s/rrp*100)}% off retail)</span>`}
 const CW={black:'#111',white:'#fff',brightwhite:'#fff',blanc:'#fff','star white':'#fafafa',grey:'#8a8f98',gray:'#8a8f98','gray mist':'#c4c8ce',stormgrey:'#6b7078','primer grey':'#9a9ea6',primer:'#9a9ea6',mist:'#d5d9de','harbor mist':'#b9c4cf',charcoalart:'#444',ebony:'#2a2a2a',coconut:'#efe6d6',coconutmilk:'#efe6d6',navy:'#16285a',navyblazer:'#1a2a55','navy blazer':'#1a2a55',blue:'#2f6fd0',cornflower:'#6f8fe0',bluewash:'#8db4e2',bluenights:'#1f3a7a',technoblue:'#2a6fe0',nightlife:'#e4f24a',orange:'#f08a24',orangepop:'#ff7a1a',tigerlily:'#f06a3c',peach:'#f6b08a','peach echo':'#f4b29c','cyber peach':'#ffa48a',pink:'#f08fb5','cyber pink':'#ff5fa2',fuchsia:'#d6247f',rose:'#e8a1a8','rose gold':'#d9a58f',cameorose:'#e6b3b3',cameo:'#e9c8c0',cameobrown:'#a47c6b',coral:'#ff7a68',fierycoral:'#ff5a46',purple:'#7b4fb5',grape:'#6a3f86','mulled grape':'#5a2a55',spellbound:'#6a5ac8',violetice:'#c5b3e8',hyperiris:'#7e6fe0',raisin:'#4a2a3a',red:'#d11f2b','red earth':'#a4472f',yellow:'#f6d12a','cyber yellow':'#f2e82c',lemonade:'#f7e98a',green:'#2f9a5a','green gecko':'#7ed321',spruce:'#2e5a46',eucalyptus:'#7fa98f',patinagreen:'#6aa890','spring bud':'#b9d96a',yucca:'#9aa45a',oyster:'#cfc6b8','oyster mushroom':'#c4b9a8',tofu:'#f0e8d6',sand:'#d8c7a6','bleached sand':'#e6dcc3',biscuit:'#d9b98a',tan:'#c9a97a',gum:'#c99a62',coffee:'#5a3d2b',morel:'#8a6a4a','bombay brown':'#7a4a2c',rutabaga:'#d9c18a',chateau:'#8f8f9a',chrome:'#c9ced6',silver:'#c0c4cc',metallic:'#b8bcc6',pearl:'#ece8e4','blackened pearl':'#2f2c30',clear:'#e9eef2',phantom:'#4a4a52',folkstone:'#8c8a85',foggydew:'#c9d1d4',weathervane:'#8a8f98',turbulence:'#7a8794',marlin:'#4a7fa8',nantucket:'#9ec7e4','open air':'#cfe6f2',skyway:'#9ad0ea',rain:'#b7c9d6','rain washed':'#b7c9d6',rainwashed:'#b7c9d6',luminary:'#f3f0d8','baltic sea':'#2c6a8a',starfish:'#e8a27a',moonlight:'#d8dcec',morganite:'#e7b9b0','arctic wolf':'#c8ccd0'};
