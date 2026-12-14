@@ -162,8 +162,8 @@ textarea{min-height:64px;resize:vertical}
   <div class="grid">
     <section class="card" aria-label="Shoe picker">
       <div class="tabs" role="tablist">
-        <button class="tab" role="tab" id="tab-stock" aria-selected="true">Verified stock</button>
-        <button class="tab" role="tab" id="tab-other" aria-selected="false">All other shoes</button>
+        <button class="tab" role="tab" id="tab-stock" aria-selected="true">Shop in stock</button>
+        <button class="tab" role="tab" id="tab-other" aria-selected="false">Request a shoe</button>
       </div>
       <div id="pane-stock">
         <p class="callout" id="stocknote"></p>
@@ -435,7 +435,7 @@ $('sq').oninput=renderStatus;renderStatus();loadStatus();
 
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
-$('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">All other shoes</button> and Henry will confirm availability before he orders.`;
+$('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Request a shoe</button> and Henry will confirm availability before he orders.`;
 $('gother').onclick=()=>tab('other');
 $('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}${p.oos?' (out of stock)':''}</option>`).join('')+'<option value="__other">Something else</option>';
