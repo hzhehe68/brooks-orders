@@ -148,6 +148,9 @@ h1,h2,h3,.brandmark,.step b,.bigprice,.pname,.dealhd,.cartbar b{font-family:var(
 .brandmark{font-weight:900;font-size:19px;letter-spacing:.02em;text-transform:uppercase;color:#0b0b0c;text-decoration:none;white-space:nowrap}
 .navlinks{display:flex;gap:22px;margin-left:auto}
 .navlinks a{font:800 15px var(--display);color:#0b0b0c;text-decoration:none;white-space:nowrap}
+.navlinks a.navdonate{background:#002D72;color:#fff;padding:7px 13px;border-radius:999px}.navlinks a.navdonate:hover{text-decoration:none;background:#0a3d8f}.navlinks a[hidden]{display:none}
+.brk{margin:14px 0;border:1px solid #cfdceb;border-radius:12px;padding:12px 14px;background:#f5f9fd}.brk div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}.brk .sv{color:#0a6b2d;font-weight:800}.brk .tl{border-top:1px solid #cfdceb;margin-top:6px;padding-top:8px;font-weight:800;font-size:17px}
+.donate{margin-top:16px;padding:14px;border-radius:12px;background:#002D72;color:#fff}.donate p{margin:0 0 10px;color:#e3eefa}.donate a{display:inline-block;background:#68ACE5;color:#07224a;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px}
 .navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:16px;overflow-x:auto;max-width:100%}.navlinks a{font-size:14px;padding:6px 0}.brandmark{font-size:17px}}
 .hero{padding:0;margin-top:16px;border:0;background:var(--black);border-radius:var(--radius);overflow:hidden}
@@ -238,6 +241,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
       <a href="#shop" data-t="stock">Shop verified stock shoes</a>
       <a href="#shop" data-t="other">Shop all shoes</a>
       <a href="#statuscard">Track my order</a>
+      <a href="#" id="navdonate" class="navdonate" target="_blank" rel="noopener" hidden>Donate to the program</a>
     </div>
   </div>
 </nav>
@@ -337,7 +341,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
 
 <script type="application/json" id="stock">__DATA__</script>
 <script>
-const CFG={paused:false,pausedMsg:'Ordering is paused while Henry updates stock and prices. The next window opens Monday, Dec 14, and the next order goes in Saturday, Dec 26. This round is already placed: track yours in Order status below.',pausedSteps:[['Next ordering window opens','Monday, Dec 14'],['Orders closed','Friday, Dec 11'],['Henry ordered','Saturday, Dec 12'],['Expected arrival','Wednesday, Dec 16']],venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 26',arrival:'Wednesday, Dec 30',cutoff:'Friday, Dec 25, 11:59pm',
+const CFG={paused:false,donateUrl:'https://secure.jhu.edu/form/bju',pausedMsg:'Ordering is paused while Henry updates stock and prices. The next window opens Monday, Dec 14, and the next order goes in Saturday, Dec 26. This round is already placed: track yours in Order status below.',pausedSteps:[['Next ordering window opens','Monday, Dec 14'],['Orders closed','Friday, Dec 11'],['Henry ordered','Saturday, Dec 12'],['Expected arrival','Wednesday, Dec 16']],venmo:'hzhe1236',phone:'(315) 484-0875',nextOrder:'Saturday, Dec 26',arrival:'Wednesday, Dec 30',cutoff:'Friday, Dec 25, 11:59pm',
   sheetUrl:'https://docs.google.com/spreadsheets/d/1LDJxifjKkzxuDQtr7fPu-IjSwqnBu71LtaZ3PK1DUm4/',
   statusUrl:'https://docs.google.com/spreadsheets/d/e/2PACX-1vRw0Rlccs4uEfCeLlyHH_isT1xDFcgyyJWceqZxHTrGM0MMAPBFqtxtmVmh1kgGGYEY5M_gJANXupmQ/pub?gid=766721833&single=true&output=csv',formAction:'https://docs.google.com/forms/d/e/1FAIpQLSeixTRxgnuzKrFfeDRTXWYjE7qyfNQunUzioPhkWcdx_KYeSQ/formResponse',formFields:{name:'entry.1345386012',order:'entry.360693563',total:'entry.1986709014'}}; /* formAction is filled in when the Google Form is wired up on a normal host */
 const D=JSON.parse(document.getElementById('stock').textContent);
@@ -475,15 +479,20 @@ function submitOrder(){
     document.body.appendChild(f);f.submit();f.remove();}catch(e){}}
   const note=encodeURIComponent('Brooks order - '+$('name').value.trim());
   const amt=s.total.toFixed(2);
+  let retail=0,paidK=0;S.basket.forEach(it=>{const pr=D.prices.find(x=>x.shoe===it.shoe);if(pr&&pr.rrp&&it.price!=null){retail+=pr.rrp;paidK+=it.price}});
+  const sav=retail-paidK,shoesT=S.basket.reduce((a,i)=>a+(i.price||0),0),shipT=ship(S.basket.length,S.ship);
+  const brk=`<div class="brk"><div><span>Shoes (${S.basket.length} pair${S.basket.length>1?'s':''})</span><span>${money(shoesT)}</span></div><div><span>Shipping</span><span>${money(shipT)}</span></div><div class="tl"><span>Pay Henry on Venmo</span><span>${money(s.total)}${s.unk?'+':''}</span></div>${sav>0.5?`<div class="sv"><span>You saved vs. retail (${money(retail)})</span><span>${money(sav)}</span></div>`:''}</div>`;
+  const don=CFG.donateUrl?`<div class="donate" id="donatebox"><p>Your order is only possible because of the team. If you can, chip in to support the program.</p><a href="${esc(CFG.donateUrl)}" target="_blank" rel="noopener">Donate to the program</a></div>`:'';
   $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It should show in the sheet and Order status within about a minute.</div></div></div><h2>Order summary</h2>
     <p class="note">${CFG.formAction?'Your order was sent to Henry.':'Copy this and text it to Henry at '+esc(CFG.phone)+' so he can add it to the next order.'}
     ${s.unk?' Your total will go up once Henry confirms the price of the shoes marked TBD.':''}</p>
     <pre id="sumtxt">${esc(s.text)}</pre>
+    ${brk}
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
     <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status list on this page. Your order shows up in both within about a minute.</p>
     <p class="note"><b>When to expect your shoes:</b> Brooks delivers about 3 business days after Henry places the order on ${esc(CFG.nextOrder)}, so expect them around <b>${esc(CFG.arrival)}</b>. Home orders ship to your address; AC orders are picked up at the AC.</p>
-    <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p></section>`;
+    <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p>${don}</section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
 }
@@ -545,6 +554,7 @@ function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidde
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
 $('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Shop all shoes</button> and Henry will confirm availability before he orders.`;
 $('gother').onclick=()=>tab('other');
+if(CFG.donateUrl){const nd=$('navdonate');nd.href=CFG.donateUrl;nd.hidden=false}
 document.querySelectorAll('.navlinks a[data-t]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.t)));$('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}${p.oos?' (out of stock)':''}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
