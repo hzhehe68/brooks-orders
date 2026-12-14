@@ -148,11 +148,10 @@ h1,h2,h3,.brandmark,.step b,.bigprice,.pname,.dealhd,.cartbar b{font-family:var(
 .brandmark{font-weight:900;font-size:19px;letter-spacing:.02em;text-transform:uppercase;color:#0b0b0c;text-decoration:none;white-space:nowrap}
 .navlinks{display:flex;align-items:center;gap:22px;margin-left:auto}
 .navlinks a{font:800 15px var(--display);color:#0b0b0c;text-decoration:none;white-space:nowrap}
-.navlinks a.navdonate{background:#002D72;color:#fff;padding:7px 13px;border-radius:999px}.navlinks a.navdonate:hover{text-decoration:none;background:#0a3d8f}.navlinks a[hidden]{display:none}
+.navdonate{background:#002D72;color:#fff;padding:7px 13px;border-radius:999px;font:800 15px var(--display);text-decoration:none;white-space:nowrap;margin-left:-6px}.navdonate:hover{background:#0a3d8f}.navdonate[hidden]{display:none}.navtoggle{display:none}
 .brk{margin:14px 0;border:1px solid #cfdceb;border-radius:12px;padding:12px 14px;background:#f5f9fd}.brk div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}.brk .sv{color:#0a6b2d;font-weight:800}.brk .sv.big{margin-top:8px;padding:8px 10px;background:#dff3e5;border-radius:8px;font-size:17px}.brk .tl{border-top:1px solid #cfdceb;margin-top:6px;padding-top:8px;font-weight:800;font-size:17px}
 .donate{margin-top:16px;padding:14px;border-radius:12px;background:#002D72;color:#fff}.donate p{margin:0 0 10px;color:#e3eefa}.donate a{display:inline-block;background:#68ACE5;color:#07224a;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px}
 .navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:6px 14px;flex-wrap:wrap;max-width:100%}.navlinks a{font-size:14px;padding:4px 0}.navlinks a.navdonate{padding:5px 11px}.brandmark{font-size:17px}}
 .hero{padding:0;margin-top:16px;border:0;background:var(--black);border-radius:var(--radius);overflow:hidden}
 .herophoto{position:relative;aspect-ratio:1536/786;display:flex;align-items:flex-end;background:#0b1a38 url(img/hero-team.jpg) center/cover no-repeat}
 .herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,60,0) 62%,rgba(0,20,60,.88) 100%)}
@@ -232,18 +231,30 @@ label,.lbl{font-family:var(--body);color:#51607a}
 .logobadge{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;border-radius:0!important;display:block}
 .logobadge img{height:54px!important;width:auto!important;filter:drop-shadow(0 1px 2px rgba(0,45,114,.25))}
 .brandmark{gap:12px}
+@media (max-width:700px){
+.topnav-in{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding-block:6px}
+.brandmark{font-size:16px;min-width:0;gap:8px}
+.navdonate{margin-left:auto;padding:6px 14px;font-size:14px}.dlong{display:none}
+.navtoggle{display:flex;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;padding:0 9px;background:none;border:0;cursor:pointer;margin-right:-8px}
+.navtoggle span{display:block;height:2px;background:#0b0b0c;border-radius:2px}
+.navlinks{display:none;order:5;flex-basis:100%;flex-direction:column;align-items:flex-start;gap:0;margin:0 0 4px;border-top:1px solid rgba(0,45,114,.25)}
+.navlinks.open{display:flex}
+.navlinks a{font-size:16px;padding:12px 0;width:100%}
+.navdonate[hidden]~.navtoggle{margin-left:auto}
+}
 @media (max-width:700px){.logobadge img{height:44px!important}}
 </style>
 
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
     <a class="brandmark" href="#top"><span class="logobadge"><img src="img/mascot-run.webp" alt="" width="40" height="46"></span>Brooks Team Shop</a>
-    <div class="navlinks">
+    <div class="navlinks" id="navlinks">
       <a href="#shop" data-t="stock">Shop verified stock shoes</a>
       <a href="#shop" data-t="other">Shop all shoes</a>
       <a href="#statuscard">Track my order</a>
-      <a href="#" id="navdonate" class="navdonate" target="_blank" rel="noopener" hidden>Donate to the program</a>
     </div>
+    <a href="#" id="navdonate" class="navdonate" target="_blank" rel="noopener" hidden>Donate<span class="dlong"> to the program</span></a>
+    <button type="button" id="navtoggle" class="navtoggle" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="wrap" id="top">
@@ -568,6 +579,8 @@ if(CFG.donateUrl){const nd=$('navdonate');nd.href=CFG.donateUrl;nd.hidden=false}
  ['ct-name','ct-q'].forEach(i=>$(i).addEventListener('input',upd));upd();
  $('ct-copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('ct-copy').textContent='Copied'}catch(e){$('ct-copy').textContent='Select and copy from the box'}};
 })();
+$('navtoggle').onclick=()=>{const o=$('navlinks').classList.toggle('open');$('navtoggle').setAttribute('aria-expanded',String(o))};
+document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>{$('navlinks').classList.remove('open');$('navtoggle').setAttribute('aria-expanded','false')}));
 document.querySelectorAll('.navlinks a[data-t]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.t)));$('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}${p.oos?' (out of stock)':''}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
