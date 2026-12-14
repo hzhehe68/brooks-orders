@@ -61,6 +61,7 @@ textarea{min-height:64px;resize:vertical}
 .check{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px;text-transform:none;letter-spacing:0;color:var(--fg);font-weight:400}
 .check input{width:auto}
 .note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.norefund{color:#002D72;background:#eef5fc;border-radius:10px;padding:10px 12px}
 .note.bad{color:#b3261e}
 .srow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}
 .srow .d{color:var(--muted);font-size:13px}
@@ -342,6 +343,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
       <label for="notes">Notes for Henry</label><input type="text" id="notes">
       <div class="tot" id="tot"></div>
       <p class="note" id="shipnote"></p>
+      <p class="note norefund"><b>Heads up: no refunds.</b> Our Brooks wholesale deal doesn't allow returns, so please order the pair you're sure about. If they don't fit, text me. Someone on the team may want your size and model!</p>
       <button class="btn" id="submit" disabled>Place order</button>
     </aside>
   </div>
@@ -517,7 +519,8 @@ function submitOrder(){
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
     <p class="note"><b>Expected arrival:</b> ${esc(CFG.arrival)}. Home orders ship to your address; AC orders are picked up at the AC.</p>
-    <p class="note">Venmo: @${CFG.venmo}</p>${don}</section>`;
+    <p class="note">Venmo: @${CFG.venmo}</p>
+    <p class="note norefund"><b>Reminder: no refunds.</b> If they don't fit, text me and we'll find a teammate who wants your size.</p>${don}</section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
 }
