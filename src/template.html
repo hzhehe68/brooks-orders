@@ -263,7 +263,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
       <div class="herotext">
         <p class="eyebrow">Johns Hopkins XC &amp; Track and Field</p>
         <h1>Brooks Team Shop</h1>
-        <p class="sub">Pick your shoes, pay Henry on Venmo. Orders go in every other Saturday.</p>
+        <p class="sub">Pick your shoes, pay on Venmo. Orders go in every other Saturday.</p>
         <div id="pausebar" style="display:none;background:#FFF4D6;border:1px solid #E8C25A;color:#5A4300;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:14px;line-height:1.4"></div>
       </div>
     </div>
@@ -470,7 +470,7 @@ function renderBasket(){
     :`<div class="empty emptyjay"><img src="${ROOT}img/sketch-run.webp" alt="" width="56" height="64"><div><b>Your basket is empty</b><br>Pick a shoe on the left to get started.</div></div>`;
   const pairs=b.length, shoes=b.reduce((s,i)=>s+(i.price||0),0), unk=b.filter(i=>i.price==null).length;
   const sh=ship(pairs,S.ship);
-  $('tot').innerHTML=pairs?`<span>Shoes (${pairs} pair${pairs>1?'s':''})</span><span>${money(shoes)}${unk?' + TBD':''}</span><span>Shipping</span><span>${money(sh)}</span><span class="grand">Venmo Henry</span><span class="grand">${money(shoes+sh)}${unk?'+':''}</span>`:'';
+  $('tot').innerHTML=pairs?`<span>Shoes (${pairs} pair${pairs>1?'s':''})</span><span>${money(shoes)}${unk?' + TBD':''}</span><span>Shipping</span><span>${money(sh)}</span><span class="grand">Pay on Venmo</span><span class="grand">${money(shoes+sh)}${unk?'+':''}</span>`:'';
   $('shipnote').textContent=S.ship==='ac'?'AC shipping: $4 a pair. With 6 or more pairs to the AC, it drops to $1.50 a pair and Henry reimburses the $2.50 difference.':'Home shipping: $8 for 1 pair, $4 a pair for 2 to 5.';
   $('cartbar').classList.toggle('on',pairs>0);$('cartsum').innerHTML=pairs?`<b>${pairs} pair${pairs>1?'s':''} &middot; ${money(shoes+sh)}${unk?'+':''}</b>`:'';
   const phoneOk=phoneCheck();
@@ -500,7 +500,7 @@ function submitOrder(){
   const amt=s.total.toFixed(2);
   let R=0,W=0,P=0,O=0;S.basket.forEach(it=>{const pr=D.prices.find(x=>x.shoe===it.shoe);if(pr&&pr.rrp&&pr.wsp!=null&&it.price!=null){R+=pr.rrp;W+=pr.wsp;P+=it.price}else if(it.price!=null)O+=it.price});
   const team=R-W,extra=W-P,sav=R-P,shipT=ship(S.basket.length,S.ship),neg=v=>'&minus;'+money(v);
-  const brk=`<div class="brk"><div><span>Retail price${O?' (shoes with a listed retail)':''}</span><span>${money(R)}</span></div>${team>0.005?`<div class="sv"><span>Team discount</span><span>${neg(team)}</span></div>`:''}${extra>0.005?`<div class="sv"><span>Additional discount</span><span>${neg(extra)}</span></div>`:''}${O?`<div><span>Other shoes</span><span>${money(O)}</span></div>`:''}<div><span>Shipping</span><span>${money(shipT)}</span></div><div class="tl"><span>Pay Henry on Venmo</span><span>${money(s.total)}${s.unk?'+':''}</span></div>${sav>0.5?`<div class="sv big"><span>You saved vs. retail</span><span>${money(sav)}</span></div>`:''}</div>`;
+  const brk=`<div class="brk"><div><span>Retail price${O?' (shoes with a listed retail)':''}</span><span>${money(R)}</span></div>${team>0.005?`<div class="sv"><span>Team discount</span><span>${neg(team)}</span></div>`:''}${extra>0.005?`<div class="sv"><span>Additional discount</span><span>${neg(extra)}</span></div>`:''}${O?`<div><span>Other shoes</span><span>${money(O)}</span></div>`:''}<div><span>Shipping</span><span>${money(shipT)}</span></div><div class="tl"><span>Pay on Venmo</span><span>${money(s.total)}${s.unk?'+':''}</span></div>${sav>0.5?`<div class="sv big"><span>You saved vs. retail</span><span>${money(sav)}</span></div>`:''}</div>`;
   const don=CFG.donateUrl?`<div class="donate" id="donatebox"><p>Support the program.</p><a href="${esc(CFG.donateUrl)}" target="_blank" rel="noopener">Donate to the program</a></div>`:'';
   $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It will appear in Order status within a minute.</div></div></div><h2>Order summary</h2>
     ${s.unk?'<p class="note">Total will rise once TBD prices are confirmed.</p>':''}
