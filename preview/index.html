@@ -151,13 +151,13 @@ h1,h2,h3,.brandmark,.step b,.bigprice,.pname,.dealhd,.cartbar b{font-family:var(
 .navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:16px;overflow-x:auto;max-width:100%}.navlinks a{font-size:14px;padding:6px 0}.brandmark{font-size:17px}}
 .hero{padding:0;margin-top:16px;border:0;background:var(--black);border-radius:var(--radius);overflow:hidden}
-.herophoto{position:relative;min-height:400px;display:flex;align-items:flex-end;background:#0b1a38 url(hero-stache.jpg) center 20%/cover no-repeat}
-.herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,60,.15) 0%,rgba(0,20,60,.35) 45%,rgba(0,24,70,.92) 100%)}
-.herotext{position:relative;padding:28px 28px 24px;max-width:760px;color:#fff}
+.herophoto{position:relative;aspect-ratio:1600/768;display:flex;align-items:flex-end;background:#0b1a38 url(hero-stache2.jpg) center/cover no-repeat}
+.herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,22,66,.92) 0%,rgba(0,22,66,.7) 30%,rgba(0,22,66,0) 52%),linear-gradient(180deg,rgba(0,20,60,0) 60%,rgba(0,20,60,.55) 100%)}
+.herotext{position:relative;padding:28px 28px 24px;max-width:440px;color:#fff}
 .hero .eyebrow{color:#cfe5f8;font:700 12px var(--display);letter-spacing:.14em}
-.hero h1{color:#fff;font-weight:900;font-size:48px;letter-spacing:.01em;line-height:1.02}
+.hero h1{color:#fff;font-weight:900;font-size:40px;letter-spacing:.01em;line-height:1.02}
 .hero .sub{color:#e6f0fb;font-size:16px;margin-top:8px}
-@media (max-width:600px){.herophoto{min-height:300px;background-position:50% 15%}.herotext{padding:20px 16px 18px}.hero h1{font-size:34px}.hero .sub{font-size:15px}}
+@media (max-width:700px){.herophoto{display:block;aspect-ratio:auto;background:#0b1a38 url(hero-stache2.jpg) top center/100% auto no-repeat;padding-top:48%}.herophoto::before{display:none}.herotext{max-width:none;padding:18px 16px 18px;background:#0b1a38}.hero h1{font-size:34px}.hero .sub{font-size:15px}}
 .band{background:var(--black) repeating-linear-gradient(135deg,rgba(104,172,229,.5) 0 1px,transparent 1px 34px);padding:16px 18px 14px;background-image:repeating-linear-gradient(135deg,rgba(104,172,229,.45) 0 1px,transparent 1px 34px)}
 .band .steps{margin-top:0}
 .hero .step{background:#fff;border-radius:12px;padding:11px 14px}
@@ -208,7 +208,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
 
 /* ===== mascot placements ===== */
 .band{position:relative}
-.herojay{position:absolute;right:26px;top:-124px;width:136px;height:auto;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none;transform:rotate(-2deg)}
+.herojay{position:absolute;right:6px;top:-104px;width:112px;height:auto;z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));pointer-events:none;transform:rotate(-2deg)}
 @media (max-width:700px){.herojay{display:none}}
 @media (prefers-reduced-motion:no-preference){.herojay{animation:jaybob 2.6s ease-in-out infinite}}
 @keyframes jaybob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(1deg)}}
