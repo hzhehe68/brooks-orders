@@ -250,9 +250,9 @@ label,.lbl{font-family:var(--body);color:#51607a}
   <header class="hero">
     <div class="herophoto">
       <div class="herotext">
-        <p class="eyebrow">Johns Hopkins Cross Country &amp; Track and Field</p>
+        <p class="eyebrow">Johns Hopkins XC &amp; Track and Field</p>
         <h1>Brooks Team Shop</h1>
-        <p class="sub">Pick your shoes, see your total, pay Henry on Venmo. Orders go in every other Saturday.</p>
+        <p class="sub">Pick your shoes, pay Henry on Venmo. Orders go in every other Saturday.</p>
         <div id="pausebar" style="display:none;background:#FFF4D6;border:1px solid #E8C25A;color:#5A4300;border-radius:10px;padding:12px 14px;margin:14px 0 0;font-size:14px;line-height:1.4"></div>
       </div>
     </div>
@@ -264,7 +264,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
           <div class="step"><small>Expected arrival</small><b id="arrival"></b></div>
           <div class="step nextstep" id="nextstep" style="display:none"><small>Next order will be</small><b id="nextb"></b></div>
         </div>
-        <p class="foot2">Stock verified <b id="asof"></b> &middot; <a href="#statuscard">Check my order status</a></p>
+        <p class="foot2">Stock updated <b id="asof"></b></p>
       </div>
       <img class="herojay" src="img/mascot-run.webp" alt="" width="120" height="128" aria-hidden="true">
     </div>
@@ -289,14 +289,13 @@ label,.lbl{font-family:var(--body);color:#51607a}
           <div><label for="size"><span class="stepn">2</span>Size</label><select id="size"></select></div>
           <div><label for="width">Width</label><select id="width"></select></div>
         </div>
-        <div class="lbl"><span class="stepn">3</span>Colors in your size, pick up to three in order</div>
+        <div class="lbl"><span class="stepn">3</span>Pick up to 3 colors, in order of preference</div>
         <div class="colors" id="colors"></div>
         <p class="note" id="colornote"></p>
-        <label class="check"><input type="checkbox" id="anycolor"> Any color is fine if my picks sell out</label>
         <button class="btn" id="add">Add to order</button>
       </div>
       <div id="pane-other" hidden>
-        <p class="note" style="margin-top:0">For shoes without a stock check. Henry confirms colors and sizes before ordering and texts you if something changes. Prices are from the current wholesale price list.</p>
+        <p class="note" style="margin-top:0">Henry confirms colors and sizes before ordering and texts you if anything changes.</p>
         <label for="o-shoe">Shoe</label><select id="o-shoe"></select>
         <div id="o-custom" hidden><label for="o-custom-name">Shoe name</label><input type="text" id="o-custom-name" placeholder="Model and version"></div>
         <div class="row">
@@ -316,39 +315,37 @@ label,.lbl{font-family:var(--body);color:#51607a}
       <div id="items"></div>
       <label for="name">Athlete name</label><input type="text" id="name" autocomplete="name">
       <label for="phone">Phone number</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" aria-describedby="phonenote">
-      <p class="note" id="phonenote">Required, so Henry can text you if there is a question about your order. It shows on the team order sheet, like your address.</p>
+      <p class="note" id="phonenote">Required. Henry texts you with order questions.</p>
       <div class="lbl">Ship to</div>
       <div class="seg" id="ship"><button data-s="ac" aria-pressed="true">The AC</button><button data-s="home" aria-pressed="false">Home address</button></div>
       <div id="addrbox" hidden><label for="addr">Address</label><textarea id="addr" autocomplete="street-address"></textarea></div>
-      <label class="check"><input type="checkbox" id="sub" checked> Substitute a similar color if all my choices are sold out</label>
+      <label class="check"><input type="checkbox" id="sub" checked> Substitute a similar color if my picks sell out</label>
       <label for="notes">Notes for Henry</label><input type="text" id="notes">
       <div class="tot" id="tot"></div>
       <p class="note" id="shipnote"></p>
       <button class="btn" id="submit" disabled>Place order</button>
-      <p class="note">Henry double-checks pricing before he orders and will reach out if anything changes.</p>
     </aside>
   </div>
   <div id="confirm"></div>
   <div class="cartbar" id="cartbar"><div id="cartsum"></div><button id="cartgo">View order</button></div>
   <section class="card" id="statuscard" style="margin-top:20px" aria-label="Order status">
     <div class="sechd"><h2>Order status</h2></div>
-    <p class="note" style="margin-top:6px">Updated by Henry after each Saturday order. Submitted means Henry has your order. Ordered means it is placed with Brooks. Shipped means it is on its way, with a Track package link for home deliveries. Received means you have your shoes. On hold means Henry is waiting on stock. Cancelled means the order won't be placed. Names show first name and last initial.</p>
-    <p class="note"><b>Don't see your order yet?</b> The list refreshes about 30 seconds after you submit, so give it a minute and reload.</p>
+    <p class="note" style="margin-top:6px">Updated after each Saturday order. Submitted → Ordered → Shipped → Received. On hold = waiting on stock.</p>
+    <p class="note"><b>Don't see your order?</b> Give it a minute and reload.</p>
     <label for="sq">Find your order</label><input type="text" id="sq" placeholder="Type your name or a shoe">
     <div id="statuslist" aria-live="polite"></div>
   </section>
   <section class="card contact" id="contact" aria-labelledby="ct-h">
     <h2 id="ct-h">Questions?</h2>
-    <p class="note">Text Henry at <a href="sms:+13154840875">(315) 484-0875</a>, or send a question below.</p>
     <button class="btn" id="ct-open" type="button" aria-expanded="false" aria-controls="ct-form">Contact</button>
     <form id="ct-form" hidden>
       <label for="ct-name">Athlete name</label><input id="ct-name" autocomplete="name">
       <label for="ct-q">Your question</label><textarea id="ct-q" rows="4" maxlength="600" placeholder="Sizing, colors, when your order ships..."></textarea>
       <div class="row"><a class="btn" id="ct-send" href="sms:+13154840875">Text this to Henry</a><button class="btn ghost" id="ct-copy" type="button">Copy message</button></div>
-      <p class="note">This opens your messages app with your question ready to send.</p>
+      <p class="note">Opens your messages app.</p>
     </form>
   </section>
-  <p class="foot"><img class="jayfoot" src="img/mascot-run.webp" alt="" width="42" height="48"><br>Team-run order page. Not an official Johns Hopkins or Hopkins Athletics site.<br>This page is intended for Johns Hopkins cross country and track &amp; field team members only.<br>Questions? Text Henry: <a href="sms:+13154840875">(315) 484-0875</a></p>
+  <p class="foot"><img class="jayfoot" src="img/mascot-run.webp" alt="" width="42" height="48"><br>Team-run page for Johns Hopkins XC/TF members only.<br>Not an official Johns Hopkins or Hopkins Athletics site.<br>Questions? Text <a href="sms:+13154840875">(315) 484-0875</a></p>
 </div>
 
 <script type="application/json" id="stock">__DATA__</script>
@@ -393,12 +390,12 @@ const BL={
  'Cascadia 20':{M:'mens/shoes/trail-shoes/cascadia-20/110489.html',S:'featured/cascadia/'}
 };
 function brookLink(shoe,gender){const e=BL[shoe];if(!e)return '';const p=e[gender==='Men'?'M':'W']||e.S||e.M||e.W;
-  return `<a class="blink" href="${BR+p}" target="_blank" rel="noopener noreferrer">See ${esc(shoe)} on brooksrunning.com <span aria-hidden="true">&#8599;</span></a> <span class="bnote">Photos and details. Brooks' public colors and prices differ from team stock.</span>`}
+  return `<a class="blink" href="${BR+p}" target="_blank" rel="noopener noreferrer">See ${esc(shoe)} on brooksrunning.com <span aria-hidden="true">&#8599;</span></a> <span class="bnote">Colors and prices there may differ.</span>`}
 const shoeNames=[...new Set(D.tables.map(t=>t.shoe))];
 const tbl=()=>D.tables.find(t=>t.shoe===S.shoe&&t.gender===S.gender);
 const stockAt=(c,w,i)=>(c.w[w]||[])[i]||0;
 
-$('asof').textContent=D.asof; $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff; $('arrival').textContent=CFG.arrival;
+$('asof').textContent=D.asof.replace(/, \d{4}$/,''); $('nextorder').textContent=CFG.nextOrder; $('cutoff').textContent=CFG.cutoff; $('arrival').textContent=CFG.arrival;
 if(CFG.paused){const pb=$('pausebar');pb.textContent=CFG.pausedMsg;pb.style.display='block';['cutoff','nextorder','arrival','nextb'].forEach((id,i)=>{const b=$(id),ps=CFG.pausedSteps[i];b.textContent=ps[1];b.previousElementSibling.textContent=ps[0]});$('nextstep').style.display='';document.querySelector('.steps').classList.add('four')}
 
 function msrpLine(net,rrp){if(!rrp)return '';const s=rrp-net;return `<span class="msrp">Retail <s>${money(rrp)}</s> &middot; you save ${money(s)} (${Math.round(s/rrp*100)}% off retail)</span>`}
@@ -409,7 +406,7 @@ const IMG={"Launch 12": "launch-12", "Glycerin Max 2": "glycerin-max-2", "Adrena
 const DESC={"Launch 12": ["Neutral · Lightweight trainer", "Light, quick-feeling shoe for tempo days and everyday miles."], "Ghost 18": ["Neutral · Daily trainer", "Familiar, reliable comfort for easy, long and everyday runs."], "Ghost Amp": ["Neutral · Daily trainer", "A livelier Ghost with a bouncier DNA HYPE midsole. Light enough for tempo days."], "Ghost Max 4": ["Neutral · Extra cushion", "An extra-cushioned Ghost built for comfort on easy miles and everyday wear."], "Ghost Trail": ["Neutral · Road-to-trail", "Ghost comfort with 3 mm lugs for grip on light trails, fire roads and the run to the trailhead."], "Glycerin 23": ["Neutral · Max comfort", "Plush, softly cushioned trainer for easy days and long runs."], "Glycerin GTS 23": ["Stability · Max comfort", "Glycerin cushioning with built-in GuideRails support for a steadier ride."], "Glycerin Max 2": ["Neutral · Max cushion", "Tall, rockered and very soft. Protective for recovery runs and easy mileage."], "Glycerin Max 3": ["Neutral · Max cushion", "Max cushioning that is softer and lighter than the Max 2. Built for easy daily miles and recovery."], "Glycerin Flex": ["Neutral · Flexible cushion", "Glycerin comfort with a midfoot flex groove for a more natural, flexible ride."], "Adrenaline GTS 25": ["Stability · Daily trainer", "Supportive, smooth everyday trainer with GuideRails to keep your stride in line."], "Adrenaline GTS 26": ["Stability · Daily trainer", "Supportive, smooth everyday trainer with GuideRails to keep your stride in line."], "Hyperion 3": ["Neutral · Speed trainer", "Light, fast shoe for workouts, tempo runs and quicker days."], "Hyperion Max 3": ["Neutral · Super trainer", "High-stack cushioning with a snappy feel for speed days and long runs."], "Hyperion Max 4": ["Neutral · Super trainer", "High-stack cushioning and a propulsive plate for tempo runs, speed work and daily training."], "Hyperion Elite 5": ["Racing · Carbon plate", "Carbon-plated road racing shoe made for race day."], "Hyperion Elite 6": ["Racing · Carbon plate", "Carbon-plated road racing shoe made for race day."], "Hyperion Elite MD": ["Track spike · 800m to 1500m", "Middle-distance spike with a carbon plate and 6-pin plate for grip on surges and the finishing kick."], "Revel 9": ["Neutral · Everyday value", "Simple, comfortable everyday trainer at the lowest price on the list."], "Cascadia 19": ["Neutral · Trail", "Brooks' go-to trail shoe: protective and grippy for rugged terrain."], "Cascadia 20": ["Neutral · Trail", "Brooks' go-to trail shoe: protective and grippy for rugged terrain."]};
 const desc=n=>DESC[n]?`<p class="pdesc"><b>${esc(DESC[n][0])}</b>${esc(DESC[n][1])}</p>`:'';
 const pic=n=>IMG[n]?`<img class="pimg" src="img/${IMG[n]}.jpg" alt="${esc(n)}" loading="lazy" width="112" height="112">`:'';
-const OOS_MSG='Out of stock right now, so it can\'t be ordered. Pick another shoe.';
+const OOS_MSG='Out of stock. Pick another shoe.';
 const isOos=n=>D.tables.some(t=>t.shoe===n&&t.oos)||D.prices.some(p=>p.shoe===n&&p.oos);
 function renderDeals(){
   const seen=new Set(),L=[];
@@ -446,25 +443,24 @@ function renderPicker(){
   $('colors').innerHTML=h;
   const un=t.unavail.map(u=>`${u.code} ${u.name} (back ${u.next})`).join(', ');
   $('colornote').textContent=un?`Not available now: ${un}.`:'';
-  $('add').disabled=!!t.oos||!(i>=0&&S.width&&(S.picks.length||$('anycolor').checked));
-  $('anycolor').disabled=!!t.oos;
+  $('add').disabled=!!t.oos||!(i>=0&&S.width&&S.picks.length);
 }
-function addItem(it){S.basket.push({id:++S.seq,...it});S.picks=[];$('anycolor').checked=false;renderPicker();renderBasket()}
+function addItem(it){S.basket.push({id:++S.seq,...it});S.picks=[];renderPicker();renderBasket()}
 function ship(n,type){ if(!n)return 0; if(type==='ac')return 4*n; return n===1?8:n<=5?4*n:1.5*n }
-const PHONE_NOTE='Required, so Henry can text you if there is a question about your order. It shows on the team order sheet, like your address.';
+const PHONE_NOTE='Required. Henry texts you with order questions.';
 function phoneFmt(v){let d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10&&/^[2-9]/.test(d)&&/^[2-9]/.test(d.slice(3))?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:''}
 function phoneCheck(){const v=$('phone').value.trim(),ok=!!phoneFmt(v),bad=!!v&&!ok&&document.activeElement!==$('phone');$('phonenote').textContent=bad?'That doesn\'t look like a US phone number. Use 10 digits, like (315) 555-0123.':PHONE_NOTE;$('phonenote').classList.toggle('bad',bad);$('phone').setAttribute('aria-invalid',bad);return ok}
 function renderBasket(){
   const b=S.basket;
   $('items').innerHTML=b.length?b.map(it=>{
-    const d=it.kind==='stock'?`${it.gender}'s size ${it.size}, ${WN[it.gender][it.width]||it.width}<br>${it.picks.map((p,k)=>`${['1st','2nd','3rd'][k]}: ${esc(p.code)} ${esc(p.name)}`).join('<br>')}${it.any?'<br>Any color if sold out':''}`
+    const d=it.kind==='stock'?`${it.gender}'s size ${it.size}, ${WN[it.gender][it.width]||it.width}<br>${it.picks.map((p,k)=>`${['1st','2nd','3rd'][k]}: ${esc(p.code)} ${esc(p.name)}`).join('<br>')}${$('sub').checked?'<br>Substitute if sold out':''}`
       :`${esc(it.gender)}'s size ${esc(it.size||'?')}, ${esc(it.width)}<br>${esc(it.colors||'No color given')}`;
     return `<div class="item"><div><b>${esc(it.shoe)}</b>${it.price==null?' <span class="badge low">price TBD</span>':''}<div class="d">${d}</div></div><div style="text-align:right"><div>${it.price==null?'TBD':money(it.price)}</div><button class="x" data-rm="${it.id}" aria-label="Remove ${esc(it.shoe)}">×</button></div></div>`}).join('')
     :`<div class="empty emptyjay"><img src="${ROOT}img/sketch-run.webp" alt="" width="56" height="64"><div><b>Your basket is empty</b><br>Pick a shoe on the left to get started.</div></div>`;
   const pairs=b.length, shoes=b.reduce((s,i)=>s+(i.price||0),0), unk=b.filter(i=>i.price==null).length;
   const sh=ship(pairs,S.ship);
   $('tot').innerHTML=pairs?`<span>Shoes (${pairs} pair${pairs>1?'s':''})</span><span>${money(shoes)}${unk?' + TBD':''}</span><span>Shipping</span><span>${money(sh)}</span><span class="grand">Venmo Henry</span><span class="grand">${money(shoes+sh)}${unk?'+':''}</span>`:'';
-  $('shipnote').textContent=S.ship==='ac'?'AC shipping is estimated at $4 a pair. If 6 or more pairs are ordered to the AC in the same order, the rate drops to $1.50 a pair and Henry reimburses you $2.50 per pair.':'Home shipping: $8 for one pair, $4 a pair for 2 to 5 pairs in the same order.';
+  $('shipnote').textContent=S.ship==='ac'?'AC shipping: $4 a pair. With 6 or more pairs to the AC, it drops to $1.50 a pair and Henry reimburses the $2.50 difference.':'Home shipping: $8 for 1 pair, $4 a pair for 2 to 5.';
   $('cartbar').classList.toggle('on',pairs>0);$('cartsum').innerHTML=pairs?`<b>${pairs} pair${pairs>1?'s':''} &middot; ${money(shoes+sh)}${unk?'+':''}</b>`:'';
   const phoneOk=phoneCheck();
   $('submit').disabled=!!CFG.paused||!(pairs&&$('name').value.trim()&&phoneOk&&(S.ship==='ac'||$('addr').value.trim()));
@@ -473,7 +469,7 @@ function summary(){
   const b=S.basket,pairs=b.length,shoes=b.reduce((s,i)=>s+(i.price||0),0),sh=ship(pairs,S.ship),unk=b.some(i=>i.price==null);
   const g=x=>x==='Men'?'M':'W';
   const lines=b.map(it=>it.kind==='stock'
-    ?`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size} | ${it.width} | ${it.picks.map(p=>p.code+' '+p.name).join(' ; ')}${it.any?' ; ANY COLOR':''} | ${money(it.price)} | stock checked`
+    ?`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size} | ${it.width} | ${it.picks.map(p=>p.code+' '+p.name).join(' ; ')}${$('sub').checked?' ; ANY COLOR':''} | ${money(it.price)} | stock checked`
     :`ITEM | ${it.shoe} | ${g(it.gender)} | ${it.size||'?'} | ${it.width} | ${it.colors||'no color given'} | ${it.price==null?'TBD':money(it.price)} | NOT stock checked`);
   const addr=S.ship==='ac'?'AC':$('addr').value.trim().replace(/\s*\n\s*/g,', ').replace(/\|/g,'/');
   const notes=$('notes').value.trim().replace(/\s*\n\s*/g,' ').replace(/\|/g,'/');
@@ -494,17 +490,15 @@ function submitOrder(){
   let R=0,W=0,P=0,O=0;S.basket.forEach(it=>{const pr=D.prices.find(x=>x.shoe===it.shoe);if(pr&&pr.rrp&&pr.wsp!=null&&it.price!=null){R+=pr.rrp;W+=pr.wsp;P+=it.price}else if(it.price!=null)O+=it.price});
   const team=R-W,extra=W-P,sav=R-P,shipT=ship(S.basket.length,S.ship),neg=v=>'&minus;'+money(v);
   const brk=`<div class="brk"><div><span>Retail price${O?' (shoes with a listed retail)':''}</span><span>${money(R)}</span></div>${team>0.005?`<div class="sv"><span>Team discount</span><span>${neg(team)}</span></div>`:''}${extra>0.005?`<div class="sv"><span>Additional discount</span><span>${neg(extra)}</span></div>`:''}${O?`<div><span>Other shoes</span><span>${money(O)}</span></div>`:''}<div><span>Shipping</span><span>${money(shipT)}</span></div><div class="tl"><span>Pay Henry on Venmo</span><span>${money(s.total)}${s.unk?'+':''}</span></div>${sav>0.5?`<div class="sv big"><span>You saved vs. retail</span><span>${money(sav)}</span></div>`:''}</div>`;
-  const don=CFG.donateUrl?`<div class="donate" id="donatebox"><p>Your order is only possible because of the team. If you can, chip in to support the program.</p><a href="${esc(CFG.donateUrl)}" target="_blank" rel="noopener">Donate to the program</a></div>`:'';
-  $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It should show in the sheet and Order status within about a minute.</div></div></div><h2>Order summary</h2>
-    <p class="note">Your order was sent to Henry.
-    ${s.unk?' Your total will go up once Henry confirms the price of the shoes marked TBD.':''}</p>
+  const don=CFG.donateUrl?`<div class="donate" id="donatebox"><p>Support the program.</p><a href="${esc(CFG.donateUrl)}" target="_blank" rel="noopener">Donate to the program</a></div>`:'';
+  $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It will appear in Order status within a minute.</div></div></div><h2>Order summary</h2>
+    ${s.unk?'<p class="note">Total will rise once TBD prices are confirmed.</p>':''}
     <pre id="sumtxt">${esc(s.text)}</pre>
     ${brk}
     <div class="row"><button class="btn ghost" id="copy">Copy order</button>
     <a class="btn" href="https://venmo.com/${CFG.venmo}?txn=pay&amount=${amt}&note=${note}" target="_blank" rel="noopener">Pay ${money(s.total)} on Venmo</a></div>
-    <p class="note">You can check the <a href="${CFG.sheetUrl}" target="_blank" rel="noopener">team order sheet</a> (Order Here tab) or the Order status list on this page. Your order shows up in both within about a minute.</p>
-    <p class="note"><b>When to expect your shoes:</b> Brooks delivers about 3 business days after Henry places the order on ${esc(CFG.nextOrder)}, so expect them around <b>${esc(CFG.arrival)}</b>. Home orders ship to your address; AC orders are picked up at the AC.</p>
-    <p class="note">Venmo: @${CFG.venmo}. Henry places orders on ${esc(CFG.nextOrder)}.</p>${don}</section>`;
+    <p class="note"><b>Expected arrival:</b> ${esc(CFG.arrival)}. Home orders ship to your address; AC orders are picked up at the AC.</p>
+    <p class="note">Venmo: @${CFG.venmo}</p>${don}</section>`;
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(s.text);$('copy').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('sumtxt'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);$('copy').textContent='Selected, press copy'}};
   $('confirm').scrollIntoView({behavior:'smooth'});
 }
@@ -516,9 +510,9 @@ $('size').onchange=e=>{S.size=e.target.value||null;S.width=null;S.picks=[];rende
 $('width').onchange=e=>{S.width=e.target.value;S.picks=[];renderPicker()};
 $('colors').onclick=e=>{const b=e.target.closest('[data-code]');if(!b)return;const c=b.dataset.code,k=S.picks.indexOf(c);
   if(k>=0)S.picks.splice(k,1);else if(S.picks.length<3)S.picks.push(c);S.view=c;S.viewFor=S.shoe+'|'+S.gender;renderPicker()};
-$('anycolor').onchange=renderPicker;
+$('sub').onchange=renderBasket;
 $('add').onclick=()=>{const t=tbl();if(t.oos)return;const nm=c=>t.colors.find(x=>x.code===c).name;
-  addItem({kind:'stock',shoe:S.shoe,gender:S.gender,size:S.size,width:S.width,picks:S.picks.map(c=>({code:c,name:nm(c)})),any:$('anycolor').checked,price:netp(t.wsp,t.disc)})};
+  addItem({kind:'stock',shoe:S.shoe,gender:S.gender,size:S.size,width:S.width,picks:S.picks.map(c=>({code:c,name:nm(c)})),price:netp(t.wsp,t.disc)})};
 $('ship').onclick=e=>{const s=e.target.dataset.s;if(!s)return;S.ship=s;[...$('ship').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));$('addrbox').hidden=s!=='home';renderBasket()};
 $('items').onclick=e=>{const r=e.target.closest('[data-rm]');if(!r)return;S.basket=S.basket.filter(i=>i.id!==Number(r.dataset.rm));renderBasket()};
 ['name','addr','phone'].forEach(id=>$(id).oninput=renderBasket);
@@ -564,7 +558,7 @@ $('sq').oninput=renderStatus;renderStatus();loadStatus();
 
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
-$('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Shop all shoes</button> and Henry will confirm availability before he orders.`;
+$('stocknote').innerHTML=`Stock is verified on these ${shoeNames.length} shoes. Don't see yours? Try <button type="button" id="gother">Shop all shoes</button>.`;
 $('gother').onclick=()=>tab('other');
 if(CFG.donateUrl){const nd=$('navdonate');nd.href=CFG.donateUrl;nd.hidden=false}
 (function(){const o=$('ct-open'),f=$('ct-form');if(!o)return;
