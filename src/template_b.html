@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brooks Team Shop</title>
+<link rel="icon" type="image/png" href="img/logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto+Slab:wght@600;800;900&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -198,11 +199,17 @@ label,.lbl{font-family:var(--body);color:#51607a}
 .cpic{width:150px;height:auto;max-height:112px;object-fit:contain;padding:6px}
 .vcolor{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:-2px}
 @media (max-width:600px){.color{grid-template-columns:32px 30px 78px minmax(0,1fr)}.color .badge{grid-column:4}.cpic{width:112px}}
+
+.brandmark{display:inline-flex;align-items:center;gap:10px}
+.logobadge{flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.logobadge img{width:auto;height:46px}
+@media (max-width:700px){.logobadge{width:40px;height:40px}.logobadge img{height:32px}}
+.topnav-in{height:72px}@media (max-width:700px){.topnav-in{height:auto}}
 </style>
 
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
-    <a class="brandmark" href="#top">Brooks Team Shop</a>
+    <a class="brandmark" href="#top"><span class="logobadge"><img src="img/logo.png" alt="" width="36" height="41"></span>Brooks Team Shop</a>
     <div class="navlinks">
       <a href="#shop" data-t="stock">Stock checked</a>
       <a href="#shop" data-t="other">Any other shoe</a>
