@@ -146,13 +146,13 @@ h1,h2,h3,.brandmark,.step b,.bigprice,.pname,.dealhd,.cartbar b{font-family:var(
 .topnav{position:sticky;top:0;z-index:30;background:var(--spirit);border-bottom:1px solid rgba(0,45,114,.25)}
 .topnav-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:0 max(16px,env(safe-area-inset-left,0px));height:56px}
 .brandmark{font-weight:900;font-size:19px;letter-spacing:.02em;text-transform:uppercase;color:#0b0b0c;text-decoration:none;white-space:nowrap}
-.navlinks{display:flex;gap:22px;margin-left:auto}
+.navlinks{display:flex;align-items:center;gap:22px;margin-left:auto}
 .navlinks a{font:800 15px var(--display);color:#0b0b0c;text-decoration:none;white-space:nowrap}
 .navlinks a.navdonate{background:#002D72;color:#fff;padding:7px 13px;border-radius:999px}.navlinks a.navdonate:hover{text-decoration:none;background:#0a3d8f}.navlinks a[hidden]{display:none}
 .brk{margin:14px 0;border:1px solid #cfdceb;border-radius:12px;padding:12px 14px;background:#f5f9fd}.brk div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15px}.brk .sv{color:#0a6b2d;font-weight:800}.brk .tl{border-top:1px solid #cfdceb;margin-top:6px;padding-top:8px;font-weight:800;font-size:17px}
 .donate{margin-top:16px;padding:14px;border-radius:12px;background:#002D72;color:#fff}.donate p{margin:0 0 10px;color:#e3eefa}.donate a{display:inline-block;background:#68ACE5;color:#07224a;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px}
 .navlinks a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:16px;overflow-x:auto;max-width:100%}.navlinks a{font-size:14px;padding:6px 0}.brandmark{font-size:17px}}
+@media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:6px 14px;flex-wrap:wrap;max-width:100%}.navlinks a{font-size:14px;padding:4px 0}.navlinks a.navdonate{padding:5px 11px}.brandmark{font-size:17px}}
 .hero{padding:0;margin-top:16px;border:0;background:var(--black);border-radius:var(--radius);overflow:hidden}
 .herophoto{position:relative;aspect-ratio:1536/786;display:flex;align-items:flex-end;background:#0b1a38 url(hero-team.jpg) center/cover no-repeat}
 .herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,22,66,.92) 0%,rgba(0,22,66,.7) 30%,rgba(0,22,66,0) 52%),linear-gradient(180deg,rgba(0,20,60,0) 60%,rgba(0,20,60,.55) 100%)}
