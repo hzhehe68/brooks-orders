@@ -205,7 +205,9 @@ OUT_OF_STOCK={"Hyperion 3"}  # Dec 11, 2026: Henry says Hyperion 3 is out of sto
 def net(w,d): return round(w*(1-d/100)+1e-9,2)
 if __name__=='__main__':
     for x in T: x['rrp']=RRP.get(x['shoe']); x['oos']=x['shoe'] in OUT_OF_STOCK
-    out={'asof':'Dec 14, 2026','tables':T,
+    import os as _os
+    _cd='../img/colors'
+    out={'asof':'Dec 14, 2026','cimg':sorted(f[:-4] for f in _os.listdir(_cd)) if _os.path.isdir(_cd) else [],'tables':T,
       'prices':[{'shoe':s,'wsp':w,'disc':d,'net':net(w,d),'rrp':RRP.get(s),'oos':s in OUT_OF_STOCK} for s,w,d in PRICES]}
     json.dump(out,open('stock.json','w'),separators=(',',':'))
     import os; print(os.path.getsize('stock.json'),'bytes')

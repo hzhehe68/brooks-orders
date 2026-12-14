@@ -135,6 +135,11 @@ textarea{min-height:64px;resize:vertical}
 .pdesc{flex-basis:100%;margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--fg)}.pdesc b{display:block;font:600 12px var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .pinfo{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 @media (max-width:600px){.pimg{width:92px;height:92px}}
+
+.cth{flex:none;width:74px;height:44px;object-fit:contain;border-radius:6px;background:#fff}
+.cpic{width:150px;height:auto;max-height:112px;object-fit:contain;padding:6px}
+.vcolor{flex-basis:100%;font-size:13px;color:var(--muted);margin-top:-2px}
+@media (max-width:600px){.color{grid-template-columns:32px 30px 78px minmax(0,1fr)}.color .badge{grid-column:4}.cpic{width:112px}}
 </style>
 
 <div class="wrap">
@@ -234,7 +239,10 @@ const money=n=>'$'+n.toFixed(2);
 const netp=(w,d)=>Math.round(w*(1-d/100)*100)/100;
 const WN={Men:{D:'Standard (D)','2E':'Wide (2E)','4E':'Extra wide (4E)',B:'Narrow (B)'},Women:{'2A':'Narrow (2A)',B:'Standard (B)',D:'Wide (D)','2E':'Extra wide (2E)'}};
 const WORDER=['D','B','2E','4E','2A'];
-const S={tab:'stock',gender:'Men',shoe:'Launch 12',size:null,width:null,picks:[],basket:[],ship:'ac',seq:0};
+const slug=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const CIMG=new Set(D.cimg||[]);const cimgKey=(shoe,g,code)=>`${slug(shoe)}-${g.toLowerCase()}-${code}`;
+const cthumb=(shoe,g,code)=>CIMG.has(cimgKey(shoe,g,code))?`img/colors/${cimgKey(shoe,g,code)}.jpg`:'';
+const S={tab:'stock',view:null,gender:'Men',shoe:'Launch 12',size:null,width:null,picks:[],basket:[],ship:'ac',seq:0};
 const BR='https://www.brooksrunning.com/en_us/';
 const BL={
  'Ghost Max 4':{M:'mens/shoes/road-running-shoes/ghost-max-4/110496.html',W:'womens/shoes/road-running-shoes/ghost-max-4/120485.html'},
@@ -293,7 +301,7 @@ function renderPicker(){
     const x=D.tables.find(y=>y.shoe===n&&y.gender===S.gender);const p=netp(x.wsp,x.disc);
     return `<button class="chip" data-shoe="${esc(n)}" aria-pressed="${n===S.shoe}">${esc(n)}<small>${money(p)}${x.disc?` · ${x.disc}% off`:''}${x.oos?' · out of stock':x.lm?' · last minute':''}</small></button>`}).join('');
   $('brookrow').innerHTML=brookLink(S.shoe,S.gender);
-  {const net=netp(t.wsp,t.disc);$('s-price').innerHTML=pic(S.shoe)+`<div class="pinfo"><span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span>${t.oos?`<span class="oos">Out of stock</span>`:t.lm?`<span class="lm">Last-minute sale &middot; stock checked ${esc(t.lm)}</span>`:''}<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}${desc(S.shoe)}</div>`;}
+  {const net=netp(t.wsp,t.disc);const vc=S.view&&S.viewFor===S.shoe+'|'+S.gender?t.colors.find(c=>c.code===S.view):null,vsrc=vc?cthumb(S.shoe,S.gender,vc.code):'';$('s-price').innerHTML=(vsrc?`<img class="pimg cpic" src="${vsrc}" alt="${esc(S.shoe)} in ${esc(vc.name)}">`:pic(S.shoe))+`<div class="pinfo"><span class="pname">${esc(S.shoe)} &middot; ${S.gender==='Men'?"Men's":"Women's"}</span>${vsrc?`<span class="vcolor">${esc(vc.code)} ${esc(vc.name)}</span>`:''}${t.oos?`<span class="oos">Out of stock</span>`:t.lm?`<span class="lm">Last-minute sale &middot; stock checked ${esc(t.lm)}</span>`:''}<span class="bigprice">${money(net)}</span>${t.disc?` <s class="was">${money(t.wsp)}</s> <span class="deal">${t.disc}% off</span>`:''}${msrpLine(net,t.rrp)}${desc(S.shoe)}</div>`;}
   const sa=t.oos?[]:sizesAvail(t);
   if(!sa.some(o=>String(o.s)===String(S.size))) S.size=null;
   $('size').innerHTML=`<option value="">Choose size</option>`+sa.map(o=>`<option value="${o.s}"${String(o.s)===String(S.size)?' selected':''}>${o.s}</option>`).join('');
@@ -307,7 +315,7 @@ function renderPicker(){
   if(i>=0&&S.width){
     t.colors.forEach(c=>{const n=stockAt(c,S.width,i); if(n<=0)return;
       const r=S.picks.indexOf(c.code);
-      h+=`<button class="color" data-code="${c.code}" aria-pressed="${r>=0}"><span class="rank">${r>=0?r+1:''}</span><span class="code">${c.code}</span>${swatch(c.name)}<span class="cname">${esc(c.name).replace(/\//g,"/<wbr>")}</span><span class="badge${n<6?' low':''}">${n<6?`Low, ${n} left`:'In stock'}</span></button>`;});
+      h+=`<button class="color" data-code="${c.code}" aria-pressed="${r>=0}"><span class="rank">${r>=0?r+1:''}</span><span class="code">${c.code}</span>${cthumb(S.shoe,S.gender,c.code)?`<img class="cth" src="${cthumb(S.shoe,S.gender,c.code)}" alt="" width="74" height="44" loading="lazy">`:swatch(c.name)}<span class="cname">${esc(c.name).replace(/\//g,"/<wbr>")}</span><span class="badge${n<6?' low':''}">${n<6?`Low, ${n} left`:'In stock'}</span></button>`;});
     if(!h)h='<div class="empty">Nothing in stock in this size and width.</div>';
   } else h=t.oos?`<div class="empty">${OOS_MSG}</div>`:'<div class="empty">Choose a size to see colors.</div>';
   $('colors').innerHTML=h;
@@ -377,7 +385,7 @@ $('shoes').onclick=e=>{const b=e.target.closest('[data-shoe]');if(!b)return;S.sh
 $('size').onchange=e=>{S.size=e.target.value||null;S.width=null;S.picks=[];renderPicker()};
 $('width').onchange=e=>{S.width=e.target.value;S.picks=[];renderPicker()};
 $('colors').onclick=e=>{const b=e.target.closest('[data-code]');if(!b)return;const c=b.dataset.code,k=S.picks.indexOf(c);
-  if(k>=0)S.picks.splice(k,1);else if(S.picks.length<3)S.picks.push(c);renderPicker()};
+  if(k>=0)S.picks.splice(k,1);else if(S.picks.length<3)S.picks.push(c);S.view=c;S.viewFor=S.shoe+'|'+S.gender;renderPicker()};
 $('anycolor').onchange=renderPicker;
 $('add').onclick=()=>{const t=tbl();if(t.oos)return;const nm=c=>t.colors.find(x=>x.code===c).name;
   addItem({kind:'stock',shoe:S.shoe,gender:S.gender,size:S.size,width:S.width,picks:S.picks.map(c=>({code:c,name:nm(c)})),any:$('anycolor').checked,price:netp(t.wsp,t.disc)})};
