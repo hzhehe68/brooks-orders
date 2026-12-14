@@ -1,7 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Brooks Team Shop</title>
-<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/mascot-icon.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto+Slab:wght@600;800;900&family=Work+Sans:wght@400;500;600&display=swap">
 <style>
@@ -208,9 +208,8 @@ label,.lbl{font-family:var(--body);color:#51607a}
 
 /* ===== mascot placements ===== */
 .band{position:relative}
-.herojay{position:absolute;right:10px;top:-112px;width:120px;height:auto;z-index:2;filter:drop-shadow(0 5px 6px rgba(0,0,0,.4));pointer-events:none;transform:rotate(-2deg)}
-@media (max-width:700px){.herojay{display:none}}
-@media (prefers-reduced-motion:no-preference){.herojay{animation:jaybob 2.6s ease-in-out infinite}}
+@media (max-width:700px){}
+@media (prefers-reduced-motion:no-preference){}
 @keyframes jaybob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(1deg)}}
 .emptyjay{display:flex;align-items:center;gap:12px;padding:12px 0;line-height:1.35}
 .emptyjay img{flex:none;width:56px;height:auto}
@@ -218,11 +217,19 @@ label,.lbl{font-family:var(--body);color:#51607a}
 .jayconf{float:right;width:84px;height:auto;margin:-6px 0 6px 10px}
 .jayfoot{width:42px;height:auto;opacity:.95;margin-bottom:4px}
 .logobadge img{width:auto;height:44px}
+
+/* ===== band: Heritage Blue with mascot stage (replaces overlapping sticker) ===== */
+.band{display:grid;grid-template-columns:minmax(0,1fr) 168px;column-gap:20px;align-items:center;background-color:#002D72;background-image:repeating-linear-gradient(135deg,rgba(104,172,229,.30) 0 1px,transparent 1px 34px);padding:18px 18px 16px 18px}
+.band .foot2{color:#cfe5f8}
+.jaystage{display:grid;place-items:center;height:150px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(104,172,229,.55) 0,rgba(104,172,229,.18) 52%,transparent 70%)}
+.jaystage img{width:132px;height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+@media (prefers-reduced-motion:no-preference){.jaystage img{animation:jaybob 2.6s ease-in-out infinite}}
+@media (max-width:700px){.band{display:block;position:relative;padding-bottom:14px}.band .foot2{padding-right:92px;min-height:60px}.jaystage{position:absolute;right:8px;bottom:6px;width:84px;height:84px}.jaystage img{width:70px}}
 </style>
 
 <nav class="topnav" aria-label="Site">
   <div class="topnav-in">
-    <a class="brandmark" href="#top"><span class="logobadge"><img src="img/jay-run.webp" alt="" width="40" height="46"></span>Brooks Team Shop</a>
+    <a class="brandmark" href="#top"><span class="logobadge"><img src="img/mascot-run.webp" alt="" width="40" height="46"></span>Brooks Team Shop</a>
     <div class="navlinks">
       <a href="#shop" data-t="stock">Shop in stock</a>
       <a href="#shop" data-t="other">Request a shoe</a>
@@ -241,14 +248,16 @@ label,.lbl{font-family:var(--body);color:#51607a}
       </div>
     </div>
     <div class="band">
-      <img class="herojay" src="img/jay-sticker.webp" alt="" width="120" height="136" aria-hidden="true">
-      <div class="steps">
-        <div class="step key"><small>Order by</small><b id="cutoff"></b></div>
-        <div class="step"><small>Henry orders</small><b id="nextorder"></b></div>
-        <div class="step"><small>Expected arrival</small><b id="arrival"></b></div>
-        <div class="step nextstep" id="nextstep" style="display:none"><small>Next order will be</small><b id="nextb"></b></div>
+      <div class="bandmain">
+        <div class="steps">
+          <div class="step key"><small>Order by</small><b id="cutoff"></b></div>
+          <div class="step"><small>Henry orders</small><b id="nextorder"></b></div>
+          <div class="step"><small>Expected arrival</small><b id="arrival"></b></div>
+          <div class="step nextstep" id="nextstep" style="display:none"><small>Next order will be</small><b id="nextb"></b></div>
+        </div>
+        <p class="foot2">Stock verified <b id="asof"></b> &middot; <a href="#statuscard">Check my order status</a></p>
       </div>
-      <p class="foot2">Stock verified <b id="asof"></b> &middot; <a href="#statuscard">Check my order status</a></p>
+      <div class="jaystage" aria-hidden="true"><img src="img/mascot-run.webp" alt="" width="132" height="141"></div>
     </div>
   </header>
   <div class="dealwrap"><p class="dealhd">This round's sales</p><div class="deals" id="deals" aria-label="This round's sale prices"></div></div>
@@ -319,7 +328,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
     <label for="sq">Find your order</label><input type="text" id="sq" placeholder="Type your name or a shoe">
     <div id="statuslist" aria-live="polite"></div>
   </section>
-  <p class="foot"><img class="jayfoot" src="img/jay-run.webp" alt="" width="42" height="48"><br>Team-run order page. Not an official Johns Hopkins or Hopkins Athletics site.</p>
+  <p class="foot"><img class="jayfoot" src="img/mascot-run.webp" alt="" width="42" height="48"><br>Team-run order page. Not an official Johns Hopkins or Hopkins Athletics site.</p>
 </div>
 
 <script type="application/json" id="stock">__DATA__</script>
@@ -431,7 +440,7 @@ function renderBasket(){
     const d=it.kind==='stock'?`${it.gender}'s size ${it.size}, ${WN[it.gender][it.width]||it.width}<br>${it.picks.map((p,k)=>`${['1st','2nd','3rd'][k]}: ${esc(p.code)} ${esc(p.name)}`).join('<br>')}${it.any?'<br>Any color if sold out':''}`
       :`${esc(it.gender)}'s size ${esc(it.size||'?')}, ${esc(it.width)}<br>${esc(it.colors||'No color given')}`;
     return `<div class="item"><div><b>${esc(it.shoe)}</b>${it.price==null?' <span class="badge low">price TBD</span>':''}<div class="d">${d}</div></div><div style="text-align:right"><div>${it.price==null?'TBD':money(it.price)}</div><button class="x" data-rm="${it.id}" aria-label="Remove ${esc(it.shoe)}">×</button></div></div>`}).join('')
-    :`<div class="empty emptyjay"><img src="${ROOT}img/jay-run.webp" alt="" width="56" height="64"><div><b>Your basket is empty</b><br>Pick a shoe on the left to get started.</div></div>`;
+    :`<div class="empty emptyjay"><img src="${ROOT}img/sketch-run.webp" alt="" width="56" height="64"><div><b>Your basket is empty</b><br>Pick a shoe on the left to get started.</div></div>`;
   const pairs=b.length, shoes=b.reduce((s,i)=>s+(i.price||0),0), unk=b.filter(i=>i.price==null).length;
   const sh=ship(pairs,S.ship);
   $('tot').innerHTML=pairs?`<span>Shoes (${pairs} pair${pairs>1?'s':''})</span><span>${money(shoes)}${unk?' + TBD':''}</span><span>Shipping</span><span>${money(sh)}</span><span class="grand">Venmo Henry</span><span class="grand">${money(shoes+sh)}${unk?'+':''}</span>`:'';
@@ -462,7 +471,7 @@ function submitOrder(){
     document.body.appendChild(f);f.submit();f.remove();}catch(e){}}
   const note=encodeURIComponent('Brooks order - '+$('name').value.trim());
   const amt=s.total.toFixed(2);
-  $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/jay-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It should show in the sheet and Order status within about a minute.</div></div></div><h2>Order summary</h2>
+  $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It should show in the sheet and Order status within about a minute.</div></div></div><h2>Order summary</h2>
     <p class="note">${CFG.formAction?'Your order was sent to Henry.':'Copy this and text it to Henry at '+esc(CFG.phone)+' so he can add it to the next order.'}
     ${s.unk?' Your total will go up once Henry confirms the price of the shoes marked TBD.':''}</p>
     <pre id="sumtxt">${esc(s.text)}</pre>
@@ -502,7 +511,7 @@ function trackUrl(t){t=(t||'').replace(/\s+/g,'').toUpperCase();
   return ''}
 function renderStatus(){
   const q=$('sq').value.trim().toLowerCase(),box=$('statuslist');
-  if(STATUS===null){box.innerHTML='<div class="empty emptyjay"><img src="'+ROOT+'img/jay-run.webp" alt="" width="50" height="56"><div>'+(CFG.statusUrl?'Loading orders...':'Status will show here after Henry places the first order.')+'</div></div>';return}
+  if(STATUS===null){box.innerHTML='<div class="empty emptyjay"><img src="'+ROOT+'img/mascot-run.webp" alt="" width="50" height="56"><div>'+(CFG.statusUrl?'Loading orders...':'Status will show here after Henry places the first order.')+'</div></div>';return}
   if(STATUS===false){box.innerHTML='<div class="empty">Could not load order status right now. Try again in a minute.</div>';return}
   let rows=STATUS.filter(r=>!q||r.slice(0,4).join(' ').toLowerCase().includes(q));
   const shown=rows.slice(0,10);
