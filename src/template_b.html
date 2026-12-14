@@ -232,7 +232,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
     <a class="brandmark" href="#top"><span class="logobadge"><img src="img/mascot-run.webp" alt="" width="40" height="46"></span>Brooks Team Shop</a>
     <div class="navlinks">
       <a href="#shop" data-t="stock">Shop in stock</a>
-      <a href="#shop" data-t="other">Request a shoe</a>
+      <a href="#shop" data-t="other">Shop all shoes</a>
       <a href="#statuscard">Track my order</a>
     </div>
   </div>
@@ -266,7 +266,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
     <section class="card" aria-label="Shoe picker">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-stock" aria-selected="true">Shop in stock</button>
-        <button class="tab" role="tab" id="tab-other" aria-selected="false">Request a shoe</button>
+        <button class="tab" role="tab" id="tab-other" aria-selected="false">Shop all shoes</button>
       </div>
       <div id="pane-stock">
         <p class="callout" id="stocknote"></p>
@@ -539,7 +539,7 @@ $('sq').oninput=renderStatus;renderStatus();loadStatus();
 
 function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidden=t!=='other';
   $('tab-stock').setAttribute('aria-selected',t==='stock');$('tab-other').setAttribute('aria-selected',t==='other')}
-$('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Request a shoe</button> and Henry will confirm availability before he orders.`;
+$('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Shop all shoes</button> and Henry will confirm availability before he orders.`;
 $('gother').onclick=()=>tab('other');
 document.querySelectorAll('.navlinks a[data-t]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.t)));$('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}${p.oos?' (out of stock)':''}</option>`).join('')+'<option value="__other">Something else</option>';
