@@ -218,6 +218,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
 .emptyjay img{flex:none;width:56px;height:auto}
 .emptyjay b{color:#0b0b0c;font-family:var(--display);font-weight:800}
 .jayconf{float:right;width:84px;height:auto;margin:-6px 0 6px 10px}
+.contact{margin-top:20px}.contact form{margin-top:14px}.contact label{display:block;font-weight:700;margin:10px 0 4px}.contact input,.contact textarea{width:100%;font:inherit;padding:10px;border:1px solid #b9c7d8;border-radius:8px;box-sizing:border-box}.contact .row{margin-top:12px}.contact .btn{text-align:center;text-decoration:none}
 .jayfoot{width:42px;height:auto;opacity:.95;margin-bottom:4px}
 .logobadge img{width:auto;height:44px}
 
@@ -336,7 +337,18 @@ label,.lbl{font-family:var(--body);color:#51607a}
     <label for="sq">Find your order</label><input type="text" id="sq" placeholder="Type your name or a shoe">
     <div id="statuslist" aria-live="polite"></div>
   </section>
-  <p class="foot"><img class="jayfoot" src="img/mascot-run.webp" alt="" width="42" height="48"><br>Team-run order page. Not an official Johns Hopkins or Hopkins Athletics site.</p>
+  <section class="card contact" id="contact" aria-labelledby="ct-h">
+    <h2 id="ct-h">Questions?</h2>
+    <p class="note">Text Henry at <a href="sms:+13154840875">(315) 484-0875</a>, or send a question below.</p>
+    <button class="btn" id="ct-open" type="button" aria-expanded="false" aria-controls="ct-form">Contact</button>
+    <form id="ct-form" hidden>
+      <label for="ct-name">Athlete name</label><input id="ct-name" autocomplete="name">
+      <label for="ct-q">Your question</label><textarea id="ct-q" rows="4" maxlength="600" placeholder="Sizing, colors, when your order ships..."></textarea>
+      <div class="row"><a class="btn" id="ct-send" href="sms:+13154840875">Text this to Henry</a><button class="btn ghost" id="ct-copy" type="button">Copy message</button></div>
+      <p class="note">This opens your messages app with your question ready to send.</p>
+    </form>
+  </section>
+  <p class="foot"><img class="jayfoot" src="img/mascot-run.webp" alt="" width="42" height="48"><br>Team-run order page. Not an official Johns Hopkins or Hopkins Athletics site.<br>Questions? Text Henry: <a href="sms:+13154840875">(315) 484-0875</a></p>
 </div>
 
 <script type="application/json" id="stock">__DATA__</script>
@@ -555,6 +567,13 @@ function tab(t){S.tab=t;$('pane-stock').hidden=t!=='stock';$('pane-other').hidde
 $('stocknote').innerHTML=`Henry only verifies stock on these ${shoeNames.length} shoes, so only their sizes and colors are listed. That does <b>not</b> mean other shoes are out of stock. Want a different shoe? Use <button type="button" id="gother">Shop all shoes</button> and Henry will confirm availability before he orders.`;
 $('gother').onclick=()=>tab('other');
 if(CFG.donateUrl){const nd=$('navdonate');nd.href=CFG.donateUrl;nd.hidden=false}
+(function(){const o=$('ct-open'),f=$('ct-form');if(!o)return;
+ const msg=()=>{const n=$('ct-name').value.trim(),q=$('ct-q').value.trim();return `Brooks shop question${n?' from '+n:''}: ${q}`};
+ const upd=()=>{$('ct-send').href='sms:+13154840875?&body='+encodeURIComponent(msg())};
+ o.onclick=()=>{f.hidden=!f.hidden;o.setAttribute('aria-expanded',String(!f.hidden));if(!f.hidden)$('ct-q').focus()};
+ ['ct-name','ct-q'].forEach(i=>$(i).addEventListener('input',upd));upd();
+ $('ct-copy').onclick=async()=>{try{await navigator.clipboard.writeText(msg());$('ct-copy').textContent='Copied'}catch(e){$('ct-copy').textContent='Select and copy from the box'}};
+})();
 document.querySelectorAll('.navlinks a[data-t]').forEach(a=>a.addEventListener('click',()=>tab(a.dataset.t)));$('tab-stock').onclick=()=>tab('stock');$('tab-other').onclick=()=>tab('other');
 $('o-shoe').innerHTML=D.prices.map(p=>`<option value="${esc(p.shoe)}">${esc(p.shoe)}${p.oos?' (out of stock)':''}</option>`).join('')+'<option value="__other">Something else</option>';
 function oprice(){const v=$('o-shoe').value;$('o-brook').innerHTML=brookLink(v,$('o-gender').value);$('o-custom').hidden=v!=='__other';const p=D.prices.find(x=>x.shoe===v);
