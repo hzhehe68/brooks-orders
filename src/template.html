@@ -122,7 +122,15 @@ textarea{min-height:64px;resize:vertical}
 .sent{display:flex;gap:10px;align-items:center;background:var(--sale-bg);color:var(--sale);border-radius:8px;padding:10px 12px;font-weight:600;margin:0 0 12px}
 .sent span{font-size:20px;line-height:1}
 .stat.hold{background:#ece4fa;color:#5b3a99}.stat.canc{background:#fbe4e4;color:#a02727}.stat.sub{background:var(--low-bg);color:var(--low)}.stat.rec{background:var(--sale-bg);color:var(--sale)}
-.srow.recd{opacity:.6}
+.srow.recd{opacity:.8}
+/* status pills: blue progression, green = done, amber = needs attention, red = cancelled */
+.stat{border-radius:999px;padding:3px 11px;border:1px solid transparent;font-weight:700}
+.stat.sub{background:#e4f1fc;color:#002D72;border-color:#9ccaf0}
+.stat.mid{background:#68ACE5;color:#002D72}
+.stat.ok{background:#002D72;color:#fff}
+.stat.rec{background:#dff3e5;color:#0a6b2d;border-color:#8fd0a3}
+.stat.hold{background:#fff4d6;color:#7a5500;border-color:#e8c25a}
+.stat.canc{background:#fbe4e4;color:#a02727;border-color:#efb3b3}
 .cartbar{display:none}
 @media (max-width:860px){
   .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:#fff;padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));align-items:center;justify-content:space-between;gap:12px;box-shadow:0 -2px 12px rgba(0,0,0,.2)}
