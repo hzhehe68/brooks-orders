@@ -217,7 +217,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
 .emptyjay img{flex:none;width:56px;height:auto}
 .emptyjay b{color:#0b0b0c;font-family:var(--display);font-weight:800}
 .jayconf{float:right;width:84px;height:auto;margin:-6px 0 6px 10px}
-.contact{margin-top:20px}.contact form{margin-top:14px}.contact label{display:block;font-weight:700;margin:10px 0 4px}.contact input,.contact textarea{width:100%;font:inherit;padding:10px;border:1px solid #b9c7d8;border-radius:8px;box-sizing:border-box}.contact .row{margin-top:12px}.contact .btn{text-align:center;text-decoration:none}
+#phonenote:empty{display:none}.contact{margin-top:20px}.contact form{margin-top:14px}.contact label{display:block;font-weight:700;margin:10px 0 4px}.contact input,.contact textarea{width:100%;font:inherit;padding:10px;border:1px solid #b9c7d8;border-radius:8px;box-sizing:border-box}.contact .row{margin-top:12px}.contact .btn{text-align:center;text-decoration:none}
 .jayfoot{width:42px;height:auto;opacity:.95;margin-bottom:4px}
 .logobadge img{width:auto;height:44px}
 
@@ -326,7 +326,7 @@ label,.lbl{font-family:var(--body);color:#51607a}
       <div id="items"></div>
       <label for="name">Athlete name</label><input type="text" id="name" autocomplete="name">
       <label for="phone">Phone number</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="(315) 555-0123" aria-describedby="phonenote">
-      <p class="note" id="phonenote">Required. Henry texts you with order questions.</p>
+      <p class="note" id="phonenote"></p>
       <div class="lbl">Ship to</div>
       <div class="seg" id="ship"><button data-s="ac" aria-pressed="true">The AC</button><button data-s="home" aria-pressed="false">Home address</button></div>
       <div id="addrbox" hidden><label for="addr">Address</label><textarea id="addr" autocomplete="street-address"></textarea></div>
@@ -458,7 +458,7 @@ function renderPicker(){
 }
 function addItem(it){S.basket.push({id:++S.seq,...it});S.picks=[];renderPicker();renderBasket()}
 function ship(n,type){ if(!n)return 0; if(type==='ac')return 4*n; return n===1?8:n<=5?4*n:1.5*n }
-const PHONE_NOTE='Required. Henry texts you with order questions.';
+const PHONE_NOTE='';
 function phoneFmt(v){let d=String(v||'').replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d.length===10&&/^[2-9]/.test(d)&&/^[2-9]/.test(d.slice(3))?`(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`:''}
 function phoneCheck(){const v=$('phone').value.trim(),ok=!!phoneFmt(v),bad=!!v&&!ok&&document.activeElement!==$('phone');$('phonenote').textContent=bad?'That doesn\'t look like a US phone number. Use 10 digits, like (315) 555-0123.':PHONE_NOTE;$('phonenote').classList.toggle('bad',bad);$('phone').setAttribute('aria-invalid',bad);return ok}
 function renderBasket(){
