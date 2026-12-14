@@ -155,12 +155,12 @@ h1,h2,h3,.brandmark,.step b,.bigprice,.pname,.dealhd,.cartbar b{font-family:var(
 @media (max-width:700px){.topnav-in{height:auto;flex-direction:column;align-items:flex-start;gap:2px;padding-block:8px 6px}.navlinks{margin-left:0;gap:6px 14px;flex-wrap:wrap;max-width:100%}.navlinks a{font-size:14px;padding:4px 0}.navlinks a.navdonate{padding:5px 11px}.brandmark{font-size:17px}}
 .hero{padding:0;margin-top:16px;border:0;background:var(--black);border-radius:var(--radius);overflow:hidden}
 .herophoto{position:relative;aspect-ratio:1536/786;display:flex;align-items:flex-end;background:#0b1a38 url(img/hero-team.jpg) center/cover no-repeat}
-.herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,22,66,.92) 0%,rgba(0,22,66,.7) 30%,rgba(0,22,66,0) 52%),linear-gradient(180deg,rgba(0,20,60,0) 60%,rgba(0,20,60,.55) 100%)}
-.herotext{position:relative;padding:28px 28px 24px;max-width:440px;color:#fff}
+.herophoto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,60,0) 62%,rgba(0,20,60,.88) 100%)}
+.herotext{position:relative;width:100%;padding:28px 28px 22px;color:#fff;display:grid;grid-template-columns:44% 18% 1fr;grid-template-areas:"eb . sb" "ti . sb" "pb pb pb";column-gap:0;align-items:end}.hero .eyebrow{grid-area:eb}.hero h1{grid-area:ti}.hero .sub{grid-area:sb;max-width:250px;margin:0 0 4px;align-self:end}#pausebar{grid-area:pb}
 .hero .eyebrow{color:#cfe5f8;font:700 12px var(--display);letter-spacing:.14em}
-.hero h1{color:#fff;font-weight:900;font-size:40px;letter-spacing:.01em;line-height:1.02}
+.hero h1{color:#fff;font-weight:900;font-size:40px;white-space:nowrap;letter-spacing:.01em;line-height:1.02}
 .hero .sub{color:#e6f0fb;font-size:16px;margin-top:8px}
-@media (max-width:700px){.herophoto{display:block;aspect-ratio:auto;background:#0b1a38 url(img/hero-team.jpg) top center/100% auto no-repeat;padding-top:51.2%}.herophoto::before{display:none}.herotext{max-width:none;padding:18px 16px 18px;background:#0b1a38}.hero h1{font-size:34px}.hero .sub{font-size:15px}}
+@media (max-width:700px){.herophoto{display:block;aspect-ratio:auto;background:#0b1a38 url(img/hero-team.jpg) top center/100% auto no-repeat;padding-top:51.2%}.herophoto::before{display:none}.herotext{display:block;padding:18px 16px 18px;background:#0b1a38}.hero h1{white-space:normal}.hero .sub{max-width:none;margin-top:8px}.hero h1{font-size:34px}.hero .sub{font-size:15px}}
 .band{background:var(--black) repeating-linear-gradient(135deg,rgba(104,172,229,.5) 0 1px,transparent 1px 34px);padding:16px 18px 14px;background-image:repeating-linear-gradient(135deg,rgba(104,172,229,.45) 0 1px,transparent 1px 34px)}
 .band .steps{margin-top:0}
 .hero .step{background:#fff;border-radius:12px;padding:11px 14px}
