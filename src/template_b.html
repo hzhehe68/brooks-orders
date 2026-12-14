@@ -496,7 +496,7 @@ function submitOrder(){
   const brk=`<div class="brk"><div><span>Shoes (${S.basket.length} pair${S.basket.length>1?'s':''})</span><span>${money(shoesT)}</span></div><div><span>Shipping</span><span>${money(shipT)}</span></div><div class="tl"><span>Pay Henry on Venmo</span><span>${money(s.total)}${s.unk?'+':''}</span></div>${sav>0.5?`<div class="sv"><span>You saved vs. retail (${money(retail)})</span><span>${money(sav)}</span></div>`:''}</div>`;
   const don=CFG.donateUrl?`<div class="donate" id="donatebox"><p>Your order is only possible because of the team. If you can, chip in to support the program.</p><a href="${esc(CFG.donateUrl)}" target="_blank" rel="noopener">Donate to the program</a></div>`:'';
   $('confirm').innerHTML=`<section class="card done" style="margin-top:20px"><img class="jayconf" src="${ROOT}img/mascot-run.webp" alt="" width="84" height="95" aria-hidden="true"><div class="sent"><span aria-hidden="true">&#10003;</span><div>Order sent<div style="font-weight:400;font-size:14px">It should show in the sheet and Order status within about a minute.</div></div></div><h2>Order summary</h2>
-    <p class="note">${CFG.formAction?'Your order was sent to Henry.':'Copy this and text it to Henry at '+esc(CFG.phone)+' so he can add it to the next order.'}
+    <p class="note">Your order was sent to Henry.
     ${s.unk?' Your total will go up once Henry confirms the price of the shoes marked TBD.':''}</p>
     <pre id="sumtxt">${esc(s.text)}</pre>
     ${brk}
